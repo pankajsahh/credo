@@ -19,7 +19,7 @@ import CONSTANTS from "../../utils/constant";
 import Popup from "../../components/Popup";
 import { FocusableTextButton } from "../../components/textButton";
 import { setAuthInfo } from "../../modules/auth/auth.action";
-const Login = ()=> {
+const Login = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { token } = useSelector((state) => state.auth);
@@ -28,15 +28,15 @@ const Login = ()=> {
     trackChildren: true,
   });
   // const [loginCode, setLoginCode] = useState("");
-  const [userData, setUserData]= useState({
-    email:"",
-    password:"",
-    otp:"",
-    newPassword:""
-  })
-  const [error, setError] = useState("")
-  const [forgotPasswordClicked, setForgotPasswordClicked]=useState(false);
-  const [message,setMessage]= useState("")
+  const [userData, setUserData] = useState({
+    email: "",
+    password: "",
+    otp: "",
+    newPassword: "",
+  });
+  const [error, setError] = useState("");
+  const [forgotPasswordClicked, setForgotPasswordClicked] = useState(false);
+  const [message, setMessage] = useState("");
   // const [Error, setError] = useState(null);
 
   // const handleChange = (e) => {
@@ -72,35 +72,11 @@ const Login = ()=> {
     }
   }, [menu.showMenu]);
 
-
-  // const onkeydownOnthisPage = (e) => {
-  //   switch (e.keyCode) {
-  //     case KEY.ENTER:
-  //       // setFocus("submitBtn");
-  //       break;
-  //     case KEY.BACK:
-  //       if (token) {
-  //         dispatch(showMenu({ showMenu: true }));
-  //         navigate(-1);
-  //       }
-  //       break;
-  //   }
-  // };
-  // const qrCodeWrapperRef = useRef();
-  // const subscriptionUrl = "https://pankajsahh.netlify.app";
-  // useEffect(() => {
-  //   // const qrcode = new window.QRCode(qrCodeWrapperRef.current);
-  //   // qrcode.makeCode(`${subscriptionUrl}`);
-  //   document.addEventListener("keydown", onkeydownOnthisPage);
-  //   return () => {
-  //     document.removeEventListener("keydown", onkeydownOnthisPage);
-  //   };
-  // }, []);
   const handleLogIn = async () => {
     try {
       const formattedData = {
-      email: userData.email,
-      password: userData.password,
+        email: userData.email,
+        password: userData.password,
       };
       const response = await fetch(`${CONSTANTS.BASE_URL}/v0/auth/login`, {
         method: "POST",
@@ -112,13 +88,13 @@ const Login = ()=> {
       const result = await response.json();
       console.log("Response:", result);
 
-      if(result?.error_message){
-        setError(result?.error_message)
-      }else{
+      if (result?.error_message) {
+        setError(result?.error_message);
+      } else {
         let data = { ...result, isLogin: true };
         localStorage.setItem("credo_login_data", JSON.stringify(data));
         dispatch(setAuthInfo(data));
-        console.log(data,"data")
+        console.log(data, "data");
         navigate("/home");
       }
     } catch (error) {
@@ -134,105 +110,106 @@ const Login = ()=> {
     // }
   };
 
-  const handleForgotPassword=async()=>{
+  const handleForgotPassword = async () => {
     try {
-        const formattedData = {
+      const formattedData = {
         email: userData.email,
-        };
-        const response = await fetch(`${CONSTANTS.BASE_URL}/v0/auth/forgot-password`, {
+      };
+      const response = await fetch(
+        `${CONSTANTS.BASE_URL}/v0/auth/forgot-password`,
+        {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
           },
           body: JSON.stringify(formattedData),
-        });
-        const result = await response.json();
-        if(!result.error_message)
-        {
-            setForgotPasswordClicked(true);
-            setMessage(result?.message)
-            // document.getElementById("handleResetPassword").style.display="block";
-        }else{
-          setError(result?.error_message)
         }
-        console.log("Response:", result);
-      } catch (error) {
-        console.error("Error:", error);
+      );
+      const result = await response.json();
+      if (!result.error_message) {
+        setForgotPasswordClicked(true);
+        setMessage(result?.message);
+        // document.getElementById("handleResetPassword").style.display="block";
+      } else {
+        setError(result?.error_message);
       }
-  }
+      console.log("Response:", result);
+    } catch (error) {
+      console.error("Error:", error);
+    }
+  };
 
   const popupCallback = () => {
     setError("");
     setForgotPasswordClicked(false);
   };
   return (
-    <div className="login-container" ref={ref}  style={{"backgroundImage":`url(${backgroundImage})`}}>
-   {/* style={{"backgroundImage":`url(${logo})`}} */}
+    <div
+      className="login-container"
+      ref={ref}
+      style={{ backgroundImage: `url(${backgroundImage})` }}
+    >
+      {/* style={{"backgroundImage":`url(${logo})`}} */}
       <div className="loginImageDiv">
-        <img src={logo} className="login-credoLogo"/>
-       <img src={newEra} className="login-credoLogoSub"/>
-       </div>
+        <img src={logo} className="login-credoLogo" />
+        <img src={newEra} className="login-credoLogoSub" />
+      </div>
       <FocusContext.Provider value={focusKey}>
         <div
-          style={{ display: "flex", flexDirection: "column"}}
+          style={{ display: "flex", flexDirection: "column" }}
           className="input-wrapper"
         >
-        <div className="login-heading">Log In</div>
-          {!forgotPasswordClicked &&
+          <div className="login-heading">Log In</div>
+          {!forgotPasswordClicked && (
             <TextBox
-            // focusKey={"CodeInput"}
-            className="CodeInput"
-            placeholder={"Please enter your email address"}
-            isFocused={false}
-            onChange={handleChange}
-            type="email"
-            name="email"
-            value={userData.email}
-            heading="Email"
-          />  }
-          {!forgotPasswordClicked && <TextBox
-            // focusKey={"CodeInput"}
-            className="CodeInput"
-            placeholder={"Please enter password"}
-            isFocused={false}
-            onChange={handleChange}
-            type="password"
-            name="password"
-            value={userData.password}
-            heading="Password"
-          /> }
+              className="CodeInput"
+              placeholder={"Please enter your email address"}
+              isFocused={false}
+              onChange={handleChange}
+              type="email"
+              name="email"
+              value={userData.email}
+              heading="Email"
+            />
+          )}
+          {!forgotPasswordClicked && (
+            <TextBox
+              className="CodeInput"
+              placeholder={"Please enter password"}
+              isFocused={false}
+              onChange={handleChange}
+              type="password"
+              name="password"
+              value={userData.password}
+              heading="Password"
+            />
+          )}
 
-          {forgotPasswordClicked &&
+          <div className="forgotPassword">
+            <FocusableTextButton
+              className="CodeSubmit"
+              onClick={handleForgotPassword}
+            >
+              Forgot password
+            </FocusableTextButton>
+          </div>
+          {forgotPasswordClicked && (
             <Popup
-          message={message}
-          title="Message"
-          retry="Ok"
-          keyDownHandler={popupCallback}
-        />}
-          
+              message={message}
+              title="Message"
+              retry="Ok"
+              keyDownHandler={popupCallback}
+            />
+          )}
+
           <FocusableButton
             className="CodeSubmit"
-            // focusKey={"submitBtn"}
             onClick={handleLogIn}
           >
             Log In
           </FocusableButton>
-          <div className="forgotPassword">
-          <FocusableTextButton
-            className="CodeSubmit"
-            // focusKey={"submitBtn"}
-            onClick={handleForgotPassword}
-          >
-            Forgot password
-          </FocusableTextButton>
-          </div>
-          
         </div>
       </FocusContext.Provider>
-
-      {/* <div className="qrcode-container">
-        <div className="qrcode-wrapper" ref={qrCodeWrapperRef}></div>
-      </div> */}
       {error != "" && (
         <Popup
           message={error}
