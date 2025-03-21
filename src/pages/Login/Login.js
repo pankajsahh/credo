@@ -5,6 +5,7 @@ import "./index.scss";
 import KEY from "../../utils/key";
 import logo from "../../assets/image/credoHeading.png";
 import newEra from "../../assets/image/newEraHeading.png";
+import backgroundImage from "../../assets/image/backgroundImage.png";
 import { showMenu } from "../../modules/menu/menu.action";
 // import logo from "../../assets/image/backgroundImage.svg";
 import { TextBox } from "../../components/textBox";
@@ -16,6 +17,7 @@ import {
 import { FocusableButton } from "../../components/button";
 import CONSTANTS from "../../utils/constant";
 import Popup from "../../components/Popup";
+import { FocusableTextButton } from "../../components/textButton";
 const Login = ()=> {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -159,13 +161,15 @@ const Login = ()=> {
     setForgotPasswordClicked(false);
   };
   return (
-    <div className="login-container" ref={ref} >
+    <div className="login-container" ref={ref}  style={{"backgroundImage":`url(${backgroundImage})`}}>
    {/* style={{"backgroundImage":`url(${logo})`}} */}
+      <div className="loginImageDiv">
         <img src={logo} className="login-credoLogo"/>
-       <img src={newEra} className="login-credoLogo"/>
+       <img src={newEra} className="login-credoLogoSub"/>
+       </div>
       <FocusContext.Provider value={focusKey}>
         <div
-          style={{ display: "flex", flexDirection: "column", gap: "20px" }}
+          style={{ display: "flex", flexDirection: "column"}}
           className="input-wrapper"
         >
         <div className="login-heading">Log In</div>
@@ -209,13 +213,13 @@ const Login = ()=> {
             Log In
           </FocusableButton>
           <div id="handleForgotPassword">
-          <FocusableButton
+          <FocusableTextButton
             className="CodeSubmit"
             focusKey={"submitBtn"}
             onClick={handleForgotPassword}
           >
             Forgot password
-          </FocusableButton>
+          </FocusableTextButton>
           </div>
           
         </div>

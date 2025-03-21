@@ -11,19 +11,19 @@
     color: transparent;
   }
 .textBox-focused{
-    box-shadow: 0px 0px 2px 4px white!important;
+    box-shadow: 0px 0px 0px 2px #EAA815!important;
 }
 input {
     text-align: left; 
 }
 input::placeholder {
-    font-size: 16px!important;
+    font-size: 10px!important;
     text-align: left!important;
 }
 .textBox-parent{
     text-align: left;
     .textBox-heading{
-        font-size: 18px;
+        font-size: 10px;
         margin-top: 20px;
     }
 }

@@ -7,6 +7,7 @@ import { showMenu } from "../../modules/menu/menu.action";
 import logo from "../../assets/image/credoHeading.png";
 import newEra from "../../assets/image/newEraHeading.png";
 import { TextBox } from "../../components/textBox";
+import backgroundImage from "../../assets/image/backgroundImage.png";
 import {
   useFocusable,
   FocusContext,
@@ -15,6 +16,7 @@ import {
 import { FocusableButton } from "../../components/button";
 import CONSTANTS from "../../utils/constant";
 import Popup from "../../components/Popup";
+import { FocusableTextButton } from "../../components/textButton";
 const SignUp = ()=> {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -88,6 +90,9 @@ const SignUp = ()=> {
   //     document.removeEventListener("keydown", onkeydownOnthisPage);
   //   };
   // }, []);
+  const handleSignIn =()=>{
+    navigate("/login");
+  }
   const handleSubmit = async () => {
     try {
       const [firstName, ...lastName] = userData.name.trim().split(" ");
@@ -127,12 +132,14 @@ const SignUp = ()=> {
     setError("")
   };
   return (
-    <div className="signup-container" ref={ref}>
+    <div className="signup-container" ref={ref} style={{"backgroundImage":`url(${backgroundImage})`}}>
+    <div className="signupImageDiv">
     <img src={logo} className="signup-credoLogo"/>
-    <img src={newEra} className="signup-credoLogo"/>
+    <img src={newEra} className="signup-credoLogoSub"/>
+    </div>
       <FocusContext.Provider value={focusKey}>
         <div
-          style={{ display: "flex", flexDirection: "column", gap: "20px" }}
+          style={{ display: "flex", flexDirection: "column" }}
           className="input-wrapper"
         >
         <div className="signup-heading">SIGN UP FOR FREE</div>
@@ -176,7 +183,15 @@ const SignUp = ()=> {
           >
             Submit
           </FocusableButton>
-          <div className="signup-alreadyAccount">Already have an account ? <p>Sign In</p> </div>
+          <div className="signup-alreadyAccount">
+          Already have an account ? 
+          <FocusableTextButton
+           className="CodeSubmit"
+           focusKey={"submitBtn"}
+           onClick={handleSignIn}>
+                      Sign In
+          </FocusableTextButton> 
+          </div>
         </div>
       </FocusContext.Provider>
 
