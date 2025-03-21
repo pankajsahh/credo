@@ -283,11 +283,11 @@ function generateUUID() {
   });
 }
 export const uuid = () => {
-    let deviceId = localStorage.getItem('showTv_device_id');
+    let deviceId = localStorage.getItem('credo_device_id');
     if (!deviceId) {
         // Generate a UUID (Version 4)
         deviceId = generateUUID(); // Modern browsers support this
-        localStorage.setItem('showTv_device_id', deviceId);
+        localStorage.setItem('credo_device_id', deviceId);
     }
     return deviceId;
 };
@@ -298,33 +298,33 @@ let languageCache = (() => {
 
   return {
     setLanguage: (language) => {
-      localStorage.setItem("ShowTv_app_language", language);
+      localStorage.setItem("credo_app_language", language);
       cachedLanguage = language; // Update the cached language
     },
     getLanguage: () => {
-      let gotTheLSData = localStorage.getItem("ShowTv_app_language");
+      let gotTheLSData = localStorage.getItem("credo_app_language");
       if (!cachedLanguage && gotTheLSData) {
         cachedLanguage = gotTheLSData; // default to 'en' if not set
       }
       return cachedLanguage || "en";
     },
     setParentalLock: (lock) => {
-      localStorage.setItem("ShowTv_parental_lock", lock);
+      localStorage.setItem("credo_parental_lock", lock);
       cachedParentalLock = lock; // Update the cached parental lock
     },
     getParentalLock: () => {
-      let gotTheLSData = localStorage.getItem("ShowTv_parental_lock");
+      let gotTheLSData = localStorage.getItem("credo_parental_lock");
       if (!cachedParentalLock && gotTheLSData) {
         cachedParentalLock = gotTheLSData; // default to 'off' if not set
       }
       return cachedParentalLock || 'false';
     },
     setParentalLockNumber: (lock) => {
-      localStorage.setItem("ShowTv_parental_key", lock);
+      localStorage.setItem("credo_parental_key", lock);
       cachedParentalLockNum = lock; // Update the cached parental lock
     },
     getParentalLockNumber: () => {
-      let gotTheLSData = localStorage.getItem("ShowTv_parental_key");
+      let gotTheLSData = localStorage.getItem("credo_parental_key");
       if (!cachedParentalLockNum && gotTheLSData) {
         cachedParentalLockNum = gotTheLSData; // default to 'off' if not set
       }

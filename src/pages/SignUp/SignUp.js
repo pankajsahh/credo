@@ -17,6 +17,7 @@ import { FocusableButton } from "../../components/button";
 import CONSTANTS from "../../utils/constant";
 import Popup from "../../components/Popup";
 import { FocusableTextButton } from "../../components/textButton";
+import { setAuthInfo } from "../../modules/auth/auth.action";
 const SignUp = ()=> {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -114,6 +115,12 @@ const SignUp = ()=> {
       if(result?.error_message)
       {
         setError(result?.error_message)
+      }else{
+         let data = { ...result, isLogin: true };
+                localStorage.setItem("credo_signup_data", JSON.stringify(data));
+                dispatch(setAuthInfo(data));
+                console.log(data,"data")
+                navigate("/home");
       }
     } catch (error) {
      
@@ -146,7 +153,7 @@ const SignUp = ()=> {
           <TextBox
             type="text"
             name="name"
-            focusKey={"CodeInput"}
+            // focusKey={"CodeInput"}
             className="CodeInput"
             placeholder={"Please enter your name"}
             isFocused={false}
@@ -155,7 +162,7 @@ const SignUp = ()=> {
             heading="Full name"
           /> 
           <TextBox
-            focusKey={"CodeInput"}
+            // focusKey={"CodeInput"}
             className="CodeInput"
             placeholder={"Please enter your email address"}
             isFocused={false}
@@ -166,7 +173,7 @@ const SignUp = ()=> {
             heading="Email address"
           /> 
           <TextBox
-            focusKey={"CodeInput"}
+            // focusKey={"CodeInput"}
             className="CodeInput"
             placeholder={"Please enter password"}
             isFocused={false}
@@ -178,7 +185,7 @@ const SignUp = ()=> {
           /> 
           <FocusableButton
             className="CodeSubmit"
-            focusKey={"submitBtn"}
+            // focusKey={"submitBtn"}
             onClick={handleSubmit}
           >
             Submit
@@ -187,7 +194,7 @@ const SignUp = ()=> {
           Already have an account ? 
           <FocusableTextButton
            className="CodeSubmit"
-           focusKey={"submitBtn"}
+          //  focusKey={"submitBtn"}
            onClick={handleSignIn}>
                       Sign In
           </FocusableTextButton> 

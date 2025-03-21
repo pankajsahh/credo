@@ -18,6 +18,7 @@ import { FocusableButton } from "../../components/button";
 import CONSTANTS from "../../utils/constant";
 import Popup from "../../components/Popup";
 import { FocusableTextButton } from "../../components/textButton";
+import { setAuthInfo } from "../../modules/auth/auth.action";
 const Login = ()=> {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -35,6 +36,7 @@ const Login = ()=> {
   })
   const [error, setError] = useState("")
   const [forgotPasswordClicked, setForgotPasswordClicked]=useState(false);
+  const [message,setMessage]= useState("")
   // const [Error, setError] = useState(null);
 
   // const handleChange = (e) => {
@@ -109,8 +111,15 @@ const Login = ()=> {
       });
       const result = await response.json();
       console.log("Response:", result);
+
       if(result?.error_message){
         setError(result?.error_message)
+      }else{
+        let data = { ...result, isLogin: true };
+        localStorage.setItem("credo_login_data", JSON.stringify(data));
+        dispatch(setAuthInfo(data));
+        console.log(data,"data")
+        navigate("/home");
       }
     } catch (error) {
       console.error("Error:", error);
@@ -138,17 +147,13 @@ const Login = ()=> {
           body: JSON.stringify(formattedData),
         });
         const result = await response.json();
-        console.log(result,"result")
         if(!result.error_message)
         {
-            document.getElementById("handleForgotPassword").style.display="none";
+            setForgotPasswordClicked(true);
+            setMessage(result?.message)
             // document.getElementById("handleResetPassword").style.display="block";
-        }
-        if(result?.error_message){
+        }else{
           setError(result?.error_message)
-        }
-        else{
-        setForgotPasswordClicked(true);
         }
         console.log("Response:", result);
       } catch (error) {
@@ -175,7 +180,7 @@ const Login = ()=> {
         <div className="login-heading">Log In</div>
           {!forgotPasswordClicked &&
             <TextBox
-            focusKey={"CodeInput"}
+            // focusKey={"CodeInput"}
             className="CodeInput"
             placeholder={"Please enter your email address"}
             isFocused={false}
@@ -186,7 +191,7 @@ const Login = ()=> {
             heading="Email"
           />  }
           {!forgotPasswordClicked && <TextBox
-            focusKey={"CodeInput"}
+            // focusKey={"CodeInput"}
             className="CodeInput"
             placeholder={"Please enter password"}
             isFocused={false}
@@ -199,7 +204,7 @@ const Login = ()=> {
 
           {forgotPasswordClicked &&
             <Popup
-          message={"OTP has been sent on your mail"}
+          message={message}
           title="Message"
           retry="Ok"
           keyDownHandler={popupCallback}
@@ -207,15 +212,15 @@ const Login = ()=> {
           
           <FocusableButton
             className="CodeSubmit"
-            focusKey={"submitBtn"}
+            // focusKey={"submitBtn"}
             onClick={handleLogIn}
           >
             Log In
           </FocusableButton>
-          <div id="handleForgotPassword">
+          <div className="forgotPassword">
           <FocusableTextButton
             className="CodeSubmit"
-            focusKey={"submitBtn"}
+            // focusKey={"submitBtn"}
             onClick={handleForgotPassword}
           >
             Forgot password

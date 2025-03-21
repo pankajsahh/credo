@@ -98,11 +98,11 @@ function generateUUID() {
   });
 }
 export const uuid = () => {
-    let deviceId = localStorage.getItem('showTv_device_id');
+    let deviceId = localStorage.getItem('credo_device_id');
     if (!deviceId) {
         // Generate a UUID (Version 4)
         deviceId = generateUUID(); // Modern browsers support this
-        localStorage.setItem('showTv_device_id', deviceId);
+        localStorage.setItem('credo_device_id', deviceId);
     }
     return deviceId;
 };

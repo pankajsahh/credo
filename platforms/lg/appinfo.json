@@ -1,10 +1,10 @@
 {
-  "vendor": "showtv",
+  "vendor": "credo",
   "largeIcon": "largeIcon.png",
   "icon": "icon.png",
   "main": "index.html",
-  "id": "com.showtv.app",
-  "title": "showtv",
+  "id": "com.credo.app",
+  "title": "credo",
   "type": "web",
   "resolution": "1280x720",
   "version": "1.0.0",

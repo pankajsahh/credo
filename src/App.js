@@ -15,6 +15,7 @@ import MoviePage from "./pages/gridPage";
 import SeriesPage from "./pages/gridPage";
 import Favorites from "./pages/Favorites";
 import { setParentalLock, setParentalLockNumber } from "./utils/util";
+import Login from "./pages/Login";
 
 export const noMenuRoute = [
   "/",
@@ -71,6 +72,8 @@ const ModuleMapper = ({ moduleName }) => {
       return <SeriesPage />;
     case "Favorites":
       return <Favorites />;
+    case "Login":
+        return <Login />;
     default:
       return null;
   }
@@ -140,6 +143,16 @@ export default () => {
               element={<ModuleMapperWithBack moduleName="Auth" />}
               key="auth"
             /> */}
+            {/* <Route
+                path="/home"
+                element={<ModuleMapperWithBack moduleName="Home" />}
+                key="home"
+              /> */}
+              <Route
+                path="/login"
+                element={<ModuleMapperWithBack moduleName="Login" />}
+                key="login"
+              />
             <Route
               path="/"
               element={<ModuleMapperWithBack moduleName="Auth" />}
