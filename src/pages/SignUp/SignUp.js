@@ -4,7 +4,8 @@ import { useNavigate } from "react-router-dom";
 import "./index.scss";
 import KEY from "../../utils/key";
 import { showMenu } from "../../modules/menu/menu.action";
-import logo from "../../assets/image/BrandLogo.svg";
+import logo from "../../assets/image/credoHeading.png";
+import newEra from "../../assets/image/newEraHeading.png";
 import { TextBox } from "../../components/textBox";
 import {
   useFocusable,
@@ -127,6 +128,8 @@ const SignUp = ()=> {
   };
   return (
     <div className="signup-container" ref={ref}>
+    <img src={logo} className="signup-credoLogo"/>
+    <img src={newEra} className="signup-credoLogo"/>
       <FocusContext.Provider value={focusKey}>
         <div
           style={{ display: "flex", flexDirection: "column", gap: "20px" }}
