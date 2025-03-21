@@ -17,6 +17,7 @@ import Favorites from "./pages/Favorites";
 import { setParentalLock, setParentalLockNumber } from "./utils/util";
 
 export const noMenuRoute = [
+  "/",
   "/auth",
   "/login",
   "/movieDetails",
@@ -89,7 +90,7 @@ export default () => {
         <>
           {menu?.showMenu && <Menu />}
           <Routes>
-            <Route
+            {/* <Route
               path="/seriesDetails"
               element={<ModuleMapperWithBack moduleName="SeriesDetailPage" />}
               key="series"
@@ -138,16 +139,16 @@ export default () => {
               path="/auth"
               element={<ModuleMapperWithBack moduleName="Auth" />}
               key="auth"
-            />
+            /> */}
             <Route
-              path="/login"
+              path="/"
               element={<ModuleMapperWithBack moduleName="Auth" />}
               key="root"
             />
-            <Route
+            {/* <Route
               path="/"
               element={<ModuleMapperWithBack moduleName="Home" />}
-            />
+            /> */}
             {/* <Route path="*" element={<NotFound />} /> */}
           </Routes>
         </>

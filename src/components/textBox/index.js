@@ -14,7 +14,9 @@ export const TextBox = ({
   focusHandler,
   focusKey,
   isSearchPage,
-  onClick
+  onClick,
+  name,
+  heading
 }) => {
   if (className == null || className == "") {
     className = "inputBox-style-default";
@@ -62,12 +64,15 @@ export const TextBox = ({
 
 
   return (
+    <div className="textBox-parent">
+    <div className="textBox-heading">{heading}</div>
     <input
       className={
         focused
           ? className + " textBox textBox-focused" 
           : className + " textBox"
       }
+      name={name}
       type={type}
       placeholder={placeholder}
       ref={ref}
@@ -80,9 +85,8 @@ export const TextBox = ({
           setFocus("KEYBOARD")
         }
       }}
-      onChange={(e) => {
-        onChange(e?.target?.value);
-      }}
+      onChange={onChange}
     />
+    </div>
   );
 };

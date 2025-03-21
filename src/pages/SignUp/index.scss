@@ -1,0 +1,69 @@
+@use "../../scss/functions.scss";
+
+.signup-container {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  color: #ffffff;
+  .signup-heading{
+    font-size: 24px;
+    font-weight: bold;
+  }
+  .input-wrapper {
+    display: flex;
+    flex-direction: column;
+    padding: 40px 0px;
+    align-items: center;
+    .CodeInput {
+      width: 400px;
+    border-radius: 10px;
+    height: 10px;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    color: #ffffff;
+    background: none;
+    padding: 12px 10px;
+    margin-top: 10px;
+    box-shadow: 0px 0px 1px 1px white;
+    }
+    .CodeSubmit {
+      width: 124px;
+      height: 40px;
+      background: #EAA815;
+      font-style: normal;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 16px;
+      color: #ffffff;
+      border-radius: 4px;
+      margin-top: 20px;
+      border-radius: 30px;
+    }
+    .signup-alreadyAccount{
+      display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    p{
+      color: #EAA815;
+    }
+    }
+    .error {
+      position: relative;
+      // left: 10%;
+      top: functions.get-vw(10px);
+      font-size: functions.get-vw(28px);
+      color: #ff0000;
+      font-family: Poppins-Regular;
+    }
+  }
+}

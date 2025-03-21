@@ -66,7 +66,7 @@ function MenuItems({ menuClick, isFocused, item }) {
       onClick={() => menuClick(item.type_id)}
     >
       <div
-        style={focused ? { background: "#DA513D" } : {}}
+        style={focused ? { background: "#EAA815" } : {}}
         className="LogoCover"
       >
         <img src={findIcons(item.type_id)} alt={item.type_id} />

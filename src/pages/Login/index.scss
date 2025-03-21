@@ -1,6 +1,9 @@
 @use "../../scss/functions.scss";
 
 .login-container {
+  background-size: cover;  
+  background-position: center; 
+  background-repeat: no-repeat;
   width: 100%;
   height: 100%;
   position: absolute;
@@ -11,37 +14,51 @@
   align-items: center;
   flex-direction: column;
   color: #ffffff;
-
+  .login-heading{
+    font-size: 24px;
+    font-weight: bold;
+  }
   .input-wrapper {
     display: flex;
     flex-direction: column;
     padding: 40px 0px;
-    height: 400px;
     align-items: center;
     .CodeInput {
-      width: 608px;
-      height: 24px;
-      font-style: normal;
-      font-weight: 400;
-      text-align: center;
-      font-size: 24px;
-      line-height: 24px;
-      color: #ffffff;
-      background: none;
-      padding: 12px 0px;
-      margin-top: 30px;
+      width: 400px;
+    border-radius: 10px;
+    height: 10px;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    color: #ffffff;
+    background: none;
+    padding: 12px 10px;
+    margin-top: 10px;
+    box-shadow: 0px 0px 1px 1px white;
     }
     .CodeSubmit {
-      width: 146px;
-      height: 56px;
-      background: #DA513D;
+      width: 124px;
+      height: 40px;
+      background: #EAA815;
       font-style: normal;
       font-weight: 600;
-      font-size: 12px;
+      font-size: 14px;
       line-height: 16px;
       color: #ffffff;
       border-radius: 4px;
       margin-top: 20px;
+      border-radius: 30px;
+    }
+    .signup-alreadyAccount{
+      display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    p{
+      color: #EAA815;
+    }
     }
     .error {
       position: relative;
@@ -50,28 +67,6 @@
       font-size: functions.get-vw(28px);
       color: #ff0000;
       font-family: Poppins-Regular;
-    }
-  }
-  .qrcode-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    position: absolute;
-    bottom: 100px;
-    right: 100px;
-    .qrcode-wrapper {
-      width: 144px;
-      height: 144px;
-      background: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 25px;
-      img {
-        width: 80%;
-        height: auto;
-      }
     }
   }
 }

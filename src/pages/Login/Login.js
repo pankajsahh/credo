@@ -3,10 +3,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import "./index.scss";
 import KEY from "../../utils/key";
-import { setAuthInfo } from "../../modules/auth/auth.action";
-import { showMenu, setSelectedMenu } from "../../modules/menu/menu.action";
-import logo from "../../assets/image/BrandLogo.svg";
-import { setAppConfig } from "../../modules/common/common.actions";
+import { showMenu } from "../../modules/menu/menu.action";
+// import logo from "../../assets/image/backgroundImage.svg";
 import { TextBox } from "../../components/textBox";
 import {
   useFocusable,
@@ -14,11 +12,9 @@ import {
   setFocus,
 } from "@noriginmedia/norigin-spatial-navigation";
 import { FocusableButton } from "../../components/button";
-import { getApi } from "../../utils/api";
-import { uuid } from "../../utils/util";
 import CONSTANTS from "../../utils/constant";
 import Popup from "../../components/Popup";
-const Login = (props) => {
+const Login = ()=> {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { token } = useSelector((state) => state.auth);
@@ -26,8 +22,43 @@ const Login = (props) => {
   const { ref, focusKey, focusSelf } = useFocusable({
     trackChildren: true,
   });
-  const [loginCode, setLoginCode] = useState("");
-  const [Error, setError] = useState(null);
+  // const [loginCode, setLoginCode] = useState("");
+  const [userData, setUserData]= useState({
+    email:"",
+    password:"",
+    otp:"",
+    newPassword:""
+  })
+  const [error, setError] = useState("")
+  const [forgotPasswordClicked, setForgotPasswordClicked]=useState(false);
+  // const [Error, setError] = useState(null);
+
+  // const handleChange = (e) => {
+  //   const { name, value } = e.target;
+
+  //   if (name === "name") {
+  //     const [firstName, ...lastName] = value.split(" ");
+  //     setUserData((prevState) => ({
+  //       ...prevState,
+  //       firstName: firstName || "",
+  //       lastName: lastName.join(" ") || "",
+  //     }));
+  //   } else {
+  //     setUserData((prevState) => ({
+  //       ...prevState,
+  //       [name]: value,
+  //     }));
+  //   }
+  // };
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setUserData((prevState) => ({
+      ...prevState,
+      [name]: value,
+    }));
+  };
+
   useEffect(() => {
     focusSelf();
     if (menu.showMenu) {
@@ -35,97 +66,165 @@ const Login = (props) => {
     }
   }, [menu.showMenu]);
 
-  const onkeydownOnthisPage = (e) => {
-    switch (e.keyCode) {
-      case KEY.ENTER:
-        // setFocus("submitBtn");
-        break;
-      case KEY.BACK:
-        if (token) {
-          dispatch(showMenu({ showMenu: true }));
-          navigate(-1);
+
+  // const onkeydownOnthisPage = (e) => {
+  //   switch (e.keyCode) {
+  //     case KEY.ENTER:
+  //       // setFocus("submitBtn");
+  //       break;
+  //     case KEY.BACK:
+  //       if (token) {
+  //         dispatch(showMenu({ showMenu: true }));
+  //         navigate(-1);
+  //       }
+  //       break;
+  //   }
+  // };
+  // const qrCodeWrapperRef = useRef();
+  // const subscriptionUrl = "https://pankajsahh.netlify.app";
+  // useEffect(() => {
+  //   // const qrcode = new window.QRCode(qrCodeWrapperRef.current);
+  //   // qrcode.makeCode(`${subscriptionUrl}`);
+  //   document.addEventListener("keydown", onkeydownOnthisPage);
+  //   return () => {
+  //     document.removeEventListener("keydown", onkeydownOnthisPage);
+  //   };
+  // }, []);
+  const handleLogIn = async () => {
+    try {
+      const formattedData = {
+      email: userData.email,
+      password: userData.password,
+      };
+      const response = await fetch(`${CONSTANTS.BASE_URL}/v0/auth/login`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formattedData),
+      });
+      const result = await response.json();
+      console.log("Response:", result);
+      if(result?.error_message){
+        setError(result?.error_message)
+      }
+    } catch (error) {
+      console.error("Error:", error);
+    }
+    // if (response?.status == true) {
+    //   let data = { ...response, isLogin: true };
+    //   localStorage.setItem("show_tv_login_data", JSON.stringify(data));
+    //   dispatch(setAuthInfo(data));
+    //   navigate("/home");
+    // } else {
+    //   setError(response?.message);
+    // }
+  };
+
+  const handleForgotPassword=async()=>{
+    try {
+        const formattedData = {
+        email: userData.email,
+        };
+        const response = await fetch(`${CONSTANTS.BASE_URL}/v0/auth/forgot-password`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formattedData),
+        });
+        const result = await response.json();
+        console.log(result,"result")
+        if(!result.error_message)
+        {
+            document.getElementById("handleForgotPassword").style.display="none";
+            // document.getElementById("handleResetPassword").style.display="block";
         }
-        break;
-    }
-  };
-  const qrCodeWrapperRef = useRef();
-  const subscriptionUrl = "https://pankajsahh.netlify.app";
-  useEffect(() => {
-    const qrcode = new window.QRCode(qrCodeWrapperRef.current);
-    qrcode.makeCode(`${subscriptionUrl}`);
-    document.addEventListener("keydown", onkeydownOnthisPage);
-    return () => {
-      document.removeEventListener("keydown", onkeydownOnthisPage);
-    };
-  }, []);
-  const validateCode = async () => {
-    let url = `${CONSTANTS.BASE_URL}/check`;
-    let response = getApi(url, {
-      uuid: uuid(),
-      code: loginCode,
-    });
-    response = await response;
-    console.log(response,"res");
-    // response = JSON.parse(response);
-    if (response?.status == true) {
-      let data = { ...response, isLogin: true };
-      localStorage.setItem("show_tv_login_data", JSON.stringify(data));
-      dispatch(setAuthInfo(data));
-      navigate("/home");
-    } else {
-      setError(response?.message);
-    }
-  };
-  const popupCallback = (type) => {
-    switch (type) {
-      case "retry":
-        setFocus("CodeInput");
-        setError(null);
-        break;
-    }
+        if(result?.error_message){
+          setError(result?.error_message)
+        }
+        else{
+        setForgotPasswordClicked(true);
+        }
+        console.log("Response:", result);
+      } catch (error) {
+        console.error("Error:", error);
+      }
+  }
+
+  const popupCallback = () => {
+    setError("");
+    setForgotPasswordClicked(false);
   };
   return (
-    <div className="login-container" ref={ref}>
-      <img
-        src={logo}
-        style={{ marginTop: "40px" }}
-        alt="logo"
-        width={"716"}
-        height={"214"}
-      />
-
+    <div className="login-container" ref={ref} >
+   {/* style={{"backgroundImage":`url(${logo})`}} */}
       <FocusContext.Provider value={focusKey}>
         <div
           style={{ display: "flex", flexDirection: "column", gap: "20px" }}
           className="input-wrapper"
         >
-          <TextBox
+        <div className="login-heading">Log In</div>
+          {!forgotPasswordClicked &&
+            <TextBox
             focusKey={"CodeInput"}
             className="CodeInput"
-            placeholder={"Please insert the 10 digit code to login"}
-            isFocused={true}
-            value={loginCode}
-            onChange={setLoginCode}
-            type="text"
-          /> 
+            placeholder={"Please enter your email address"}
+            isFocused={false}
+            onChange={handleChange}
+            type="email"
+            name="email"
+            value={userData.email}
+            heading="Email"
+          />  }
+          {!forgotPasswordClicked && <TextBox
+            focusKey={"CodeInput"}
+            className="CodeInput"
+            placeholder={"Please enter password"}
+            isFocused={false}
+            onChange={handleChange}
+            type="password"
+            name="password"
+            value={userData.password}
+            heading="Password"
+          /> }
+
+          {forgotPasswordClicked &&
+            <Popup
+          message={"OTP has been sent on your mail"}
+          title="Message"
+          retry="Ok"
+          keyDownHandler={popupCallback}
+        />}
+          
           <FocusableButton
             className="CodeSubmit"
             focusKey={"submitBtn"}
-            onClick={validateCode}
+            onClick={handleLogIn}
           >
-            Submit
+            Log In
           </FocusableButton>
+          <div id="handleForgotPassword">
+          <FocusableButton
+            className="CodeSubmit"
+            focusKey={"submitBtn"}
+            onClick={handleForgotPassword}
+          >
+            Forgot password
+          </FocusableButton>
+          </div>
+          
         </div>
       </FocusContext.Provider>
 
-      <div className="qrcode-container">
+      {/* <div className="qrcode-container">
         <div className="qrcode-wrapper" ref={qrCodeWrapperRef}></div>
-      </div>
-      {Error != null && (
+      </div> */}
+      {error != "" && (
         <Popup
-          message={Error}
+          message={error}
           title="Error"
-          retry="retry"
+          retry="Ok"
           keyDownHandler={popupCallback}
         />
       )}

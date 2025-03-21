@@ -19,7 +19,7 @@
         object-fit: contain;
       }
       .resumeTimeLine {
-        background: #da513d;
+        background: #EAA815;
         height: 5px;
         position: absolute;
         bottom: 0px;
@@ -87,7 +87,7 @@
             width: 268px;
             height: 56px;
             border: none;
-            background: #da513d;
+            background: #EAA815;
             font-style: normal;
             // font-weight: 600;
             font-size: 12px;
@@ -113,7 +113,7 @@
             // font-weight: 600;
             font-size: 12px;
             line-height: 16px;
-            color: #da513d;
+            color: #EAA815;
             border-radius: 4px;
             margin-top: 15px;
             display: flex;
@@ -155,7 +155,7 @@
               font-size: 13px;
             }
             &.Liked {
-              background: #da513d;
+              background: #EAA815;
             }
           }
         }
@@ -237,7 +237,7 @@
         }
         &.selected {
           color: white;
-          background: #da513d;
+          background: #EAA815;
           &.focused {
             color: #151515;
             background: white;
@@ -271,7 +271,7 @@
         margin-bottom: 5px;
         position: relative;
         .resumeTimeLine {
-          background: #da513d;
+          background: #EAA815;
           height: 3px;
           position: absolute;
           bottom: 5px;
