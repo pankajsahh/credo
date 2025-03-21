@@ -3,6 +3,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import "./index.scss";
 import KEY from "../../utils/key";
+import logo from "../../assets/image/credoHeading.png";
+import newEra from "../../assets/image/newEraHeading.png";
 import { showMenu } from "../../modules/menu/menu.action";
 // import logo from "../../assets/image/backgroundImage.svg";
 import { TextBox } from "../../components/textBox";
@@ -159,6 +161,8 @@ const Login = ()=> {
   return (
     <div className="login-container" ref={ref} >
    {/* style={{"backgroundImage":`url(${logo})`}} */}
+        <img src={logo} className="login-credoLogo"/>
+       <img src={newEra} className="login-credoLogo"/>
       <FocusContext.Provider value={focusKey}>
         <div
           style={{ display: "flex", flexDirection: "column", gap: "20px" }}
