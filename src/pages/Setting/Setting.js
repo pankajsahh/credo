@@ -138,7 +138,7 @@ const Setting = (props) => {
     const MENUS = CONSTANTS.MENUS.GUEST;
     props.setMenuData({ menuData: MENUS });
     props.setSelectedMenu({ selectedMenu: MENUS[0].code });
-    props.setAuthInfo(null);
+    // props.setAuthInfo(null);
     props.setLoginStatus({ isLogin: false });
     props.setAccountInfo(null);
     props.history.push("/home");

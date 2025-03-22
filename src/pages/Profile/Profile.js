@@ -282,7 +282,7 @@ const Profile = (props) => {
   const logoutPopupCallback = (type) => {
     switch (type) {
       case "done":
-        localStorage.removeItem("show_tv_login_data");
+        localStorage.removeItem("credo_auth_data");
         localStorage.removeItem("isLogin");
         dispatch(setAuthInfo(null));
         break;
@@ -298,7 +298,7 @@ const Profile = (props) => {
       <div className="profile-container">
         <div className="page-content">
           <div className="SubMenuContainer">
-            <FocusableButton
+            {/* <FocusableButton
               className="login-btn"
               onClick={() => setSelectedMenu("language")}
             >
@@ -312,7 +312,7 @@ const Profile = (props) => {
             </FocusableButton>
             <FocusableButton className="login-btn" onClick={()=>{}}>
               {getlocaliseText("settingsPageAUTO_INTRO", "Auto Intro")}
-            </FocusableButton>
+            </FocusableButton> */}
             <FocusableButton
               className="login-btn"
               focusKey={"LogoutBtn"}
@@ -322,8 +322,8 @@ const Profile = (props) => {
             </FocusableButton>
           </div>
           <div className="SelectedMenuViewer">
-            {selectedMenu == "parentalLock" && <ParentalLock />}
-            {selectedMenu == "language" && <LanguageSetter />}
+            {/* {selectedMenu == "parentalLock" && <ParentalLock />}
+            {selectedMenu == "language" && <LanguageSetter />} */}
           </div>
         </div>
       </div>

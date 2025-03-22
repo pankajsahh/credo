@@ -121,7 +121,8 @@ function Menu() {
                 <MenuItems
                   key={item.type_id}
                   item={item}
-                  isFocused={location.pathname == `/${item.type_id}`}
+                  // isFocused={location.pathname == `/${item.type_id}`}
+                  isFocused={index==0}
                   isActive={isActive}
                   menuClick={clickHandler}
                 />

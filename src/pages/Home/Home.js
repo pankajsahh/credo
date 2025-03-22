@@ -12,7 +12,7 @@ import ListContainer from "../../components/ListContainer/ListContainer";
 const Home = () => {
   const { pageData, loading, error } = usePageData(`${CONSTANTS.BASE_URL}/common/home`);
   const [exitPopup, setExitPopup] = useState(false);
-  const { ref, focusKey } = useFocusable({})
+  // const { ref, focusKey } = useFocusable({})
   const listItemRef = useRef();
   const popupCallback = (type) => {
     switch (type) {
@@ -42,7 +42,7 @@ const Home = () => {
 
   return (
     <Fragment>
-      <FocusContext.Provider value={focusKey}>
+      {/* <FocusContext.Provider value={focusKey}>
         <div ref={ref} className={`home-page`}>
           {pageData && (
             <ListContainer
@@ -66,7 +66,7 @@ const Home = () => {
           </div>}
           {loading && <Loader />}
         </div>
-      </FocusContext.Provider>
+      </FocusContext.Provider> */}
       {exitPopup ? (
         <Popup
           message={CONSTANTS.MESSAGE.EXIT_MESSAGE}

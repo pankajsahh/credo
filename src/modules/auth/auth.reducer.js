@@ -1,30 +1,22 @@
-let authInfo = localStorage.getItem("show_tv_login_data");
+let authInfo = localStorage.getItem("credo_auth_data");
 // let isLogin = localStorage.getItem("isLogin") || false;
 // console.log("authInfo=== ", authInfo);
 // isLogin = isLogin === "true" || isLogin === true;
 authInfo = authInfo ? JSON.parse(authInfo) : {};
 const initialState = {
-  token: authInfo.token || "",
-  refresh_token: authInfo.refresh_token || "",
-  status: authInfo.status || false,
-  email: authInfo.email || "",
-  image: authInfo.image || "",
-  phone: authInfo.phone || "",
-  name: authInfo.name || "",
-  id: authInfo.id || "",
-  user_name: authInfo.user_name || "",
-  expired_at: authInfo.days || "",
+  createdAt: authInfo.createdAt || " ",
+  email: authInfo.email||"",
+  expiresIn: authInfo.expiresIn||"",
+  isLogin: authInfo.isLogin||"",
+  role: authInfo.role||"",
+  token:authInfo.token||"",
+  updatedAt:authInfo.updatedAt||"",
+  _id: authInfo._id||"",
 };
 const derivedState = {
-  token:  "",
-  status: false,
-  email:  "",
-  image:  "",
-  phone:  "",
-  name:  "",
-  id:  "",
-  user_name:  "",
-  expired_at:  "",
+  _id: "",
+  email: "",
+  role: null,
 };
 
 // eslint-disable-next-line import/no-anonymous-default-export

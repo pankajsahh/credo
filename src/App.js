@@ -143,25 +143,25 @@ export default () => {
               element={<ModuleMapperWithBack moduleName="Auth" />}
               key="auth"
             /> */}
-            {/* <Route
+             <Route
                 path="/home"
                 element={<ModuleMapperWithBack moduleName="Home" />}
                 key="home"
-              /> */}
+              /> 
               <Route
                 path="/login"
                 element={<ModuleMapperWithBack moduleName="Login" />}
                 key="login"
               />
             <Route
-              path="/"
+              path="/auth"
               element={<ModuleMapperWithBack moduleName="Auth" />}
               key="root"
             />
-            {/* <Route
+            <Route
               path="/"
-              element={<ModuleMapperWithBack moduleName="Home" />}
-            /> */}
+              element={<ModuleMapperWithBack moduleName="Auth" />}
+            />  
             {/* <Route path="*" element={<NotFound />} /> */}
           </Routes>
         </>

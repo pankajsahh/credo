@@ -6,8 +6,8 @@ import Profile from "../Profile";
 import SignUp from "../SignUp";
 
 const Auth = (props) => {
-  const { token } = useSelector((state) => state.auth);
-  return <Fragment>{!token ? <SignUp /> : <Profile />}</Fragment>;
+  const { _id } = useSelector((state) => state.auth);
+  return <Fragment>{!_id ? <SignUp /> : <Profile />}</Fragment>;
 };
 
 export default Auth;

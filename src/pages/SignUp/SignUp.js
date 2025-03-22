@@ -117,7 +117,7 @@ const SignUp = ()=> {
         setError(result?.error_message)
       }else{
          let data = { ...result, isLogin: true };
-                localStorage.setItem("credo_signup_data", JSON.stringify(data));
+                localStorage.setItem("credo_auth_data", JSON.stringify(data));
                 dispatch(setAuthInfo(data));
                 console.log(data,"data")
                 navigate("/home");
