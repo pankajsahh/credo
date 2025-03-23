@@ -3,16 +3,11 @@ import "./index.scss";
 import placeholder from "../../assets/image/placeholder.svg";
 import { useFocusable } from "@noriginmedia/norigin-spatial-navigation";
 import { useNavigate } from "react-router-dom";
-const RecentListItem = ({ listData, focusHandler, isFocused, itemIndex }) => {
-  let videoData = listData?.episode || listData?.movie;
-  let videoType = listData?.episode
-    ? "series"
-    : listData?.movie
-    ? "movie"
-    : null;
-  let cardWidth = 193;
-  let watchedTime = listData.seconds;
-  let totalTime = videoData?.duration;
+const RecentListItem = ({ listData, focusHandler, isFocused, itemIndex, }) => {
+
+  let cardWidth = 191;
+  let watchedTime = listData?.seconds;
+  let totalTime = listData?.duration;
   let watchPercentage =
     isNaN(watchedTime) || isNaN(totalTime) || totalTime === 0
       ? 0
@@ -21,7 +16,7 @@ const RecentListItem = ({ listData, focusHandler, isFocused, itemIndex }) => {
   const navigate = useNavigate();
   const { ref, focused, focusSelf } = useFocusable({
     onFocus: (props) => {
-      focusHandler(props);
+      focusHandler(props,itemIndex);
     },
     onEnterPress: () => {
       clickHandler();
@@ -30,7 +25,7 @@ const RecentListItem = ({ listData, focusHandler, isFocused, itemIndex }) => {
   const clickHandler = () => {
     navigate(`/${videoType}Details`, {
       state: {
-        id: videoData.id,
+        id: listData?.id,
         type: videoType,
       },
     });
@@ -50,8 +45,8 @@ const RecentListItem = ({ listData, focusHandler, isFocused, itemIndex }) => {
     >
       <img
         width={cardWidth}
-        height={280}
-        src={videoData?.poster_image || placeholder}
+        height={136}
+        src={listData?.thumbnail || placeholder}
         onError={({ currentTarget }) => {
           currentTarget.onerror = null; // prevents looping
           currentTarget.src = placeholder;
@@ -237,7 +232,7 @@ export const FavLiveListItem = memo(
         <img
           width={cardWidth}
           height={280}
-          src={videoData?.channel?.logoLink || placeholder}
+          src={videoData?.thumbnail || placeholder}
           onError={({ currentTarget }) => {
             currentTarget.onerror = null; // prevents looping
             currentTarget.src = placeholder;

@@ -31,11 +31,11 @@ const Player = (props) => {
     isSkipIntroBtn: false,
     selectedLanguage: "",
     popupType: "",
-    video_url: props.location.state?.playerData?.url,
-    title: props.location.state?.playerData?.title,
+    video_url: props?.videoUrl ||  props.location.state?.playerData?.url,
+    title: props?.location?.state?.playerData?.title,
   });
   const [showCCselector, setShowCCSelector] = useState(false);
-  const playerType = props.location.state.playerType;
+  const playerType = props?.location?.state?.playerType;
   const playerRef = useRef(null);
   const dummy = useRef(null);
   const playpause = useRef(null);
@@ -201,35 +201,35 @@ const Player = (props) => {
   };
 
   const updateWatchTime = (cTime) => {
-    if (window.navigator.onLine) {
-      if (playerType == "movie") {
-        axios.post(
-          `${CONSTANTS.BASE_URL}/common/recently/movies`,
-          new URLSearchParams({
-            video_id: props.location.state?.playerData?.id,
-            seconds: parseInt(cTime, 10),
-          }),
-          {
-            headers: {
-              Authorization: `Bearer ${props.auth.token}`,
-            },
-          }
-        );
-      } else if (playerType == "series") {
-        axios.post(
-          `${CONSTANTS.BASE_URL}/common/recently/episodes`,
-          new URLSearchParams({
-            episode_id: props.location.state?.playerData?.id,
-            seconds: parseInt(cTime, 10),
-          }),
-          {
-            headers: {
-              Authorization: `Bearer ${props.auth.token}`,
-            },
-          }
-        );
-      }
-    }
+    // if (window.navigator.onLine) {
+    //   if (playerType == "movie") {
+    //     axios.post(
+    //       `${CONSTANTS.BASE_URL}/common/recently/movies`,
+    //       new URLSearchParams({
+    //         video_id: props.location.state?.playerData?.id,
+    //         seconds: parseInt(cTime, 10),
+    //       }),
+    //       {
+    //         headers: {
+    //           Authorization: `Bearer ${props.auth.token}`,
+    //         },
+    //       }
+    //     );
+    //   } else if (playerType == "series") {
+    //     axios.post(
+    //       `${CONSTANTS.BASE_URL}/common/recently/episodes`,
+    //       new URLSearchParams({
+    //         episode_id: props.location.state?.playerData?.id,
+    //         seconds: parseInt(cTime, 10),
+    //       }),
+    //       {
+    //         headers: {
+    //           Authorization: `Bearer ${props.auth.token}`,
+    //         },
+    //       }
+    //     );
+    //   }
+    // }
   };
 
   const skipIntroClick = () => {
@@ -250,32 +250,32 @@ const Player = (props) => {
   };
 
   const loadAndDisplaySubtitles = (counterVariable) => {
-    const subtitles = props.location.state?.playerData?.subtitles;
-    if (counterVariable >= Object.keys(subtitles).length) {
-      enableCC("arabic");
-      return;
-    }
-    if (!counterVariable) counterVariable = 0;
-    var currentLabel = Object.keys(subtitles)[counterVariable];
-    axios
-      .get(`${Object.values(subtitles)[counterVariable]}`)
-      .then(function (response) {
-        if (response.hasOwnProperty("type")) {
-          if (response["type"] == "failure") {
-            loadAndDisplaySubtitles(counterVariable + 1);
-          }
-        } else {
-          var vttObj = {};
-          vttObj["data"] = response.data;
-          vttObj["label"] = currentLabel;
-          vttObj["lang"] = currentLabel;
-          addCaptionsToPlayer(vttObj);
-          loadAndDisplaySubtitles(counterVariable + 1);
-        }
-      })
-      .catch((err) => {
-        console.log(err);
-      });
+    // const subtitles = props.location.state?.playerData?.subtitles;
+    // if (counterVariable >= Object.keys(subtitles).length) {
+    //   enableCC("arabic");
+    //   return;
+    // }
+    // if (!counterVariable) counterVariable = 0;
+    // var currentLabel = Object.keys(subtitles)[counterVariable];
+    // axios
+    //   .get(`${Object.values(subtitles)[counterVariable]}`)
+    //   .then(function (response) {
+    //     if (response.hasOwnProperty("type")) {
+    //       if (response["type"] == "failure") {
+    //         loadAndDisplaySubtitles(counterVariable + 1);
+    //       }
+    //     } else {
+    //       var vttObj = {};
+    //       vttObj["data"] = response.data;
+    //       vttObj["label"] = currentLabel;
+    //       vttObj["lang"] = currentLabel;
+    //       addCaptionsToPlayer(vttObj);
+    //       loadAndDisplaySubtitles(counterVariable + 1);
+    //     }
+    //   })
+    //   .catch((err) => {
+    //     console.log(err);
+    //   });
   };
   const addCaptionsToPlayer = (vttObj) => {
     let track = player?.current

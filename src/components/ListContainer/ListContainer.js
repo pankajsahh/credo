@@ -27,31 +27,22 @@ const ListContainer = (props) => {
   );
 
   const allValues = listData ? Object.values(listData) : [];
-  allValues[0].sort((a, b) => a.sort - b.sort);
-  if (allValues.length > 1) {
-    const mergedList = allValues.slice(1).flat().sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
-    allValues.splice(1, allValues.length - 1, mergedList);
-  }
+  console.log(allValues,"allValues")
+
   return (
     <FocusContext.Provider value={focusKey}>
       <div ref={ref} className="list-container">
-        {allValues?.map((item, index) => {
-          return (
-            item?.length > 0 && (
-              <Fragment key={index}>
                 <List
-                  trayName={Object.keys(listData)[index]==="banner"?null:getlocaliseText('recentlyViewedTrayText',"Recently Viewed")}
-                  trayClassName={Object.keys(listData)[index]==="banner"?"banner":""}
-                  listData={item}
+                  trayName={getlocaliseText('recentlyViewedTrayText',"More Movies")}
+                  trayClassName={""}
+                  listData={allValues}
                   focusHandler={onRowFocus}
-                  isFocused={index == 0 ? true : false}
-                  trayindex={index}
-                  trayItemType = {Object.keys(listData)[index]==="banner"?"banner":"recentlyViewed"}
+                  isFocused={true }
+                  trayindex={0}
+                  trayItemType = {"moreMovies"}
+                  setCurrentSelectedItem={props?.setCurrentSelectedItem}
                 />
-              </Fragment>
-            )
-          );
-        })}
+
       </div>
     </FocusContext.Provider>
   );

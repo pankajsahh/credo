@@ -1,0 +1,14 @@
+.star-rating {
+    font-size: 16px;
+    color: #ddd; /* Default star color */
+  }
+  
+  .star {
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+  
+  .filled {
+    color: #EAA815; /* Filled star color */
+  }
+  

@@ -8,11 +8,13 @@ import Loader from "../../components/Loader";
 import usePageData from "../../helpers/pageApi";
 import { FocusContext, useFocusable } from "@noriginmedia/norigin-spatial-navigation";
 import ListContainer from "../../components/ListContainer/ListContainer";
+import Banner from "../../components/Banner";
 
 const Home = () => {
-  const { pageData, loading, error } = usePageData(`${CONSTANTS.BASE_URL}/common/home`);
+  const { pageData, loading, error } = usePageData(`${CONSTANTS.BASE_URL}/v0/app/content/home`);
   const [exitPopup, setExitPopup] = useState(false);
-  // const { ref, focusKey } = useFocusable({})
+  const [currentSelectedItem, setCurrentSelectedItem] = useState(0);
+  const { ref, focusKey } = useFocusable({})
   const listItemRef = useRef();
   const popupCallback = (type) => {
     switch (type) {
@@ -42,12 +44,14 @@ const Home = () => {
 
   return (
     <Fragment>
-      {/* <FocusContext.Provider value={focusKey}>
+      <FocusContext.Provider value={focusKey}>
         <div ref={ref} className={`home-page`}>
+        <Banner listData={pageData?.[currentSelectedItem]}/>
           {pageData && (
             <ListContainer
             listData={pageData}
             isFocused={true}
+            setCurrentSelectedItem={setCurrentSelectedItem}
             />
           )}
           {error != null && <div className="home-page">
@@ -66,7 +70,7 @@ const Home = () => {
           </div>}
           {loading && <Loader />}
         </div>
-      </FocusContext.Provider> */}
+      </FocusContext.Provider> *
       {exitPopup ? (
         <Popup
           message={CONSTANTS.MESSAGE.EXIT_MESSAGE}

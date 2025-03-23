@@ -1,0 +1,73 @@
+.banner-parentDiv{
+    margin-left: 50px;
+    align-items: flex-start;
+    /* width: 1000px; */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: absolute;
+    top: 134px;
+    .banner-heading{
+        width: 250px;
+        font-size: 50px;
+    }
+    .banner-description{
+        font-size: 10px;
+        width: 400px;
+        margin: 10px 0px;
+    }
+    .banner-rating{
+        margin-bottom: 10px;
+    }
+    .banner-buttons{
+        display: flex ;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+            gap:20px;
+    }
+    .watchNowBtn {
+        width: 224px;
+        height: 40px;   
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        background: #EAA815;
+        font-style: normal;
+        font-weight: 600;
+        font-size: 10px;
+        line-height: 16px;
+        border-radius: 4px;
+        border: none;
+        border-radius: 30px;
+        /* Body/Body 3/Bold */
+        color: #FFFF;
+        font-family: SF Pro Display;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 15px;
+      }
+      .textButton-focused {
+        color: #EAA815;
+        border: none;     
+        background: none;
+        outline: none;  
+        font-size: 18px;
+        text-decoration: underline;
+      }
+      .textButton-secondary
+    {
+      color: #FFFF;
+      border: none;     
+      background: none;
+      outline: none; 
+      font-size: 18px;
+    }
+    .watchNowBtn{
+        .watchNowBtnPlayIcon{
+            width: 10px;
+        }
+    }
+    
+}

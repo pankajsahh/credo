@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import "./index.scss";
 import { useFocusable } from "@noriginmedia/norigin-spatial-navigation";
 
 export const FocusableTextButton = ({

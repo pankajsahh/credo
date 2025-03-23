@@ -1,9 +1,7 @@
 @use "../../scss/functions.scss";
 .trayModule{
-  display: flex;
-  flex-direction: column;
-  padding-top: 30px ;
-  padding-left: 20px;
+      display: flex;
+      flex-direction: column;
   .list-wrapper {
     background: #151515;
     display: flex;

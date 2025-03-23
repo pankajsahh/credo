@@ -72,6 +72,22 @@
       letter-spacing: 0%;
 
     }
+    .textButton-focused {
+      color: #EAA815;
+      border: none;     
+      background: none;
+      outline: none;  
+      font-size: 10px;
+      text-decoration: underline;
+    }
+    .textButton-secondary
+  {
+    color: #FFFF;
+    border: none;     
+    background: none;
+    outline: none; 
+    font-size: 10px;
+  }
     .forgotPassword{
       width: 100%;
       display: flex;
