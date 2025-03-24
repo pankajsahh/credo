@@ -21,6 +21,7 @@ import {
   setFocus,
   useFocusable,
 } from "@noriginmedia/norigin-spatial-navigation";
+import { FocusableCircle } from "../../components/FocusableCircle";
 const LanguageSetter = () => {
   const onTagChange = (option) => {
     setLanguage(option.value);
@@ -29,13 +30,30 @@ const LanguageSetter = () => {
 
   let languageArray = [
     {
-      label: "english",
+      label: "Unites State",
       value: "en",
+      src :"https://upload.wikimedia.org/wikipedia/en/thumb/4/41/Flag_of_India.svg/1200px-Flag_of_India.svg.png"
     },
     {
-      label: "arabic",
+      label: "India",
       value: "ar",
+      src :"https://upload.wikimedia.org/wikipedia/en/thumb/4/41/Flag_of_India.svg/1200px-Flag_of_India.svg.png"
     },
+    {
+      label: "India",
+      value: "ar",
+      src :"https://upload.wikimedia.org/wikipedia/en/thumb/4/41/Flag_of_India.svg/1200px-Flag_of_India.svg.png"
+    },
+    {
+      label: "India",
+      value: "ar",
+      src :"https://upload.wikimedia.org/wikipedia/en/thumb/4/41/Flag_of_India.svg/1200px-Flag_of_India.svg.png"
+    },
+    {
+      label: "India",
+      value: "ar",
+      src :"https://upload.wikimedia.org/wikipedia/en/thumb/4/41/Flag_of_India.svg/1200px-Flag_of_India.svg.png"
+    }
   ];
 
   return (
@@ -43,7 +61,24 @@ const LanguageSetter = () => {
       <div className="Title">
         {getlocaliseText("ChangeLanguageText", "Language")}
       </div>
-      <DropDown
+      <div>
+      {languageArray.map((item)=>{
+        return(
+        <div className="languageSelectorDiv">
+        <div className="languageSelectorImageDiv">
+         <img src={item?.src} className="flag-image"/> 
+        <div className="countryName">{item?.label}</div>
+        </div>
+        <FocusableCircle isFocused={false} onClick={()=>{}} />
+        </div>
+        )
+        
+      })}
+       <FocusableButton
+         className="SaveLanguage"
+         onClick={()=>{}}>Save Language</FocusableButton>
+      </div>
+      {/* <DropDown
         focusKey={"LangBtn"}
         className="LanguageBtn"
         placeholder={`${getlocaliseText(
@@ -54,7 +89,7 @@ const LanguageSetter = () => {
         isFocused={false}
         Allcatagories={languageArray}
         Dtype="language"
-      />
+      /> */}
     </div>
   );
 };
@@ -298,7 +333,7 @@ const Profile = (props) => {
       <div className="profile-container">
         <div className="page-content">
           <div className="SubMenuContainer">
-            {/* <FocusableButton
+          <FocusableButton
               className="login-btn"
               onClick={() => setSelectedMenu("language")}
             >
@@ -312,7 +347,7 @@ const Profile = (props) => {
             </FocusableButton>
             <FocusableButton className="login-btn" onClick={()=>{}}>
               {getlocaliseText("settingsPageAUTO_INTRO", "Auto Intro")}
-            </FocusableButton> */}
+            </FocusableButton> 
             <FocusableButton
               className="login-btn"
               focusKey={"LogoutBtn"}
@@ -322,8 +357,8 @@ const Profile = (props) => {
             </FocusableButton>
           </div>
           <div className="SelectedMenuViewer">
-            {/* {selectedMenu == "parentalLock" && <ParentalLock />}
-            {selectedMenu == "language" && <LanguageSetter />} */}
+            {/* {selectedMenu == "parentalLock" && <ParentalLock />}*/}
+            {selectedMenu == "language" && <LanguageSetter />} 
           </div>
         </div>
       </div>
