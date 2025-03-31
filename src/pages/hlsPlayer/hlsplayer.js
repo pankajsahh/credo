@@ -31,9 +31,11 @@ const Player = (props) => {
     isSkipIntroBtn: false,
     selectedLanguage: "",
     popupType: "",
-    video_url: props?.videoUrl ||  props.location.state?.playerData?.url,
+    video_url: "https://credo-media-output.s3.us-east-1.amazonaws.com/bdefe12eb52a7fd5-afed107439aa6bd8-839abef27451aa89/bdefe12eb52a7fd5-afed107439aa6bd8-839abef27451aa89.m3u8",
     title: props?.location?.state?.playerData?.title,
   });
+
+  const fromBanner =props?.fromBanner
   const [showCCselector, setShowCCSelector] = useState(false);
   const playerType = props?.location?.state?.playerType;
   const playerRef = useRef(null);
@@ -49,7 +51,7 @@ const Player = (props) => {
   let controlTimeout = useRef(null);
 
   useEffect(() => {
-    props.showMenu({ showMenu: false });
+    if(!fromBanner) props.showMenu({ showMenu: false });
     if (dummy.current && !state.popupType) {
       dummy.current.focus();
     }
@@ -58,7 +60,7 @@ const Player = (props) => {
     checkNetworkStatus();
 
     return () => {
-      props.showMenu({ showMenu: false });
+      if(!fromBanner) props.showMenu({ showMenu: false });
       destroyPlayer();
       window.removeEventListener("online", online);
       window.removeEventListener("offline", offline);
@@ -66,7 +68,7 @@ const Player = (props) => {
   }, []);
 
   useEffect(() => {
-    if (props.menu.showMenu) {
+    if (props.menu.showMenu && !fromBanner) {
       props.showMenu({ showMenu: false });
     }
     if (
@@ -76,10 +78,10 @@ const Player = (props) => {
     ) {
       dummy.current.focus();
     }
-  }, []);
+  }, [props?.videoUrl]);
 
   const initialisePlayer = async () => {
-    destroyPlayer();
+    // destroyPlayer();
     const url = state.video_url;
     player.current = new VideoPlayer({
       url,
@@ -88,13 +90,23 @@ const Player = (props) => {
       subtitles: props.location.state?.playerData?.subtitles,
       playerCallback,
     });
-    player.current.init();
+     player.current.init();
+    if(fromBanner)
+      {
+        try {
+           player.current.play();
+          console.log("Video started playing!");
+        } catch (error) {
+          console.error("Autoplay failed:", error);
+        }
+      } 
     if (props.location.state?.resumeFrom)
       player.current.seek(props.location.state?.resumeFrom);
   };
 
   const videoEndedEvent = () => {
-    props.navigate(-1);
+    // props.navigate(-1);
+    initialisePlayer()
   };
 
   const playerCallback = (type, current, duration) => {
@@ -104,7 +116,7 @@ const Player = (props) => {
         break;
       case "LOADED_METADATA":
         controlVisibility();
-        document.querySelector(".total-time").textContent = toHHMMSS(duration);
+        if(!fromBanner) document.querySelector(".total-time").textContent = toHHMMSS(duration);
         setState((prevState) => ({ ...prevState, isLoader: false }));
         if (!player.current.isPaused()) {
           playpause.current.classList.remove("pause");
@@ -498,7 +510,7 @@ const Player = (props) => {
       case KEY.BACK:
       case KEY.STOP:
         destroyPlayer();
-        props.showMenu({ showMenu: false });
+        if(!fromBanner) props.showMenu({ showMenu: false });
         props.navigate(-1);
         break;
     }
@@ -552,7 +564,7 @@ const Player = (props) => {
       case KEY.STOP:
       case KEY.BACK:
         destroyPlayer();
-        props.showMenu({ showMenu: false });
+        if(!fromBanner) props.showMenu({ showMenu: false });
         props.navigate(-1);
         break;
       case KEY.FORWARD:
@@ -703,7 +715,7 @@ const Player = (props) => {
           Skip Intro
         </div>
       ) : null}
-      <div className="player-controls" ref={playerControlsRef}>
+      {!fromBanner && <div className="player-controls" ref={playerControlsRef}>
         <div className="media-controls" section="controls">
           <img
             className="play"
@@ -774,7 +786,8 @@ const Player = (props) => {
             <div className="total-time">00:00:00</div>
           </div>
         </div>
-      </div>
+      </div>}
+      
       {state.popupType === "network" ? (
         <Popup
           keyDownHandler={networkPopupKeyDown}

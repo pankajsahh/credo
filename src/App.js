@@ -16,6 +16,7 @@ import SeriesPage from "./pages/gridPage";
 import Favorites from "./pages/Favorites";
 import { setParentalLock, setParentalLockNumber } from "./utils/util";
 import Login from "./pages/Login";
+import AccountDetail from "./pages/AccountDetail";
 
 export const noMenuRoute = [
   "/",
@@ -74,6 +75,8 @@ const ModuleMapper = ({ moduleName }) => {
       return <Favorites />;
     case "Login":
         return <Login />;
+    case "Account":
+          return <AccountDetail />;
     default:
       return null;
   }
@@ -143,6 +146,16 @@ export default () => {
               element={<ModuleMapperWithBack moduleName="Auth" />}
               key="auth"
             /> */}
+            <Route
+              path="/player"
+              element={<ModuleMapperWithBack moduleName="Player" />}
+              key="player"
+            />
+            <Route
+              path="/account"
+              element={<ModuleMapperWithBack moduleName="Account" />}
+              key="account"
+            />
              <Route
                 path="/home"
                 element={<ModuleMapperWithBack moduleName="Home" />}

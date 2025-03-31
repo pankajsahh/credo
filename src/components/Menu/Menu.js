@@ -46,6 +46,8 @@ function MenuItems({ menuClick, isFocused, item }) {
       return searchIcon;
       case "auth":
       return profileIcon;
+      case "account":
+      return profileIcon;
       default:
       return null;
     }

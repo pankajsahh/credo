@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from "react";
 import "./index.scss"
-import Hlsplayer from "../../pages/hlsPlayer/hlsplayer";
 import StarRating from "../StarRating";
 import { FocusableTextButton } from "../textButton";
 import { FocusableButton } from "../button";
@@ -10,7 +9,7 @@ const Banner = (props) => {
 
 
   const bannerData = props;
-  const amount = bannerData?.llistData?.price != null ? bannerData?.llistData?.price : "34"
+  const amount = bannerData?.listData?.price?.price != null ? bannerData?.listData?.price?.price : "";
   console.log(bannerData,"bannerData")
 
   return (
@@ -23,12 +22,15 @@ const Banner = (props) => {
         <StarRating rating={4} />
       </div>
       <div className="banner-buttons">
-      {amount && <FocusableButton className="watchNowBtn" onClick={() => {}}>
+      {amount !="" && <FocusableButton className="watchNowBtn" onClick={() => {}}>
           <img src={playIcon} alt="" className="watchNowBtnPlayIcon"/>{ `Watch Now for ${amount}`}
         </FocusableButton> }
-        <FocusableTextButton className="CodeSubmit" onClick={() => {}}>
+        {
+          bannerData?.listData?.trailer &&  
+          <FocusableTextButton className="CodeSubmit" onClick={() => {}}>
           Trailer
         </FocusableTextButton>
+        }
       </div>
     </div>
   );

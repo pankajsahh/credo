@@ -145,7 +145,7 @@ const Login = () => {
   };
   return (
     <div
-      className="login-container"
+      className="c"
       ref={ref}
       style={{ backgroundImage: `url(${backgroundImage})` }}
     >

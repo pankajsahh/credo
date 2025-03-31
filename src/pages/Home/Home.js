@@ -9,6 +9,8 @@ import usePageData from "../../helpers/pageApi";
 import { FocusContext, useFocusable } from "@noriginmedia/norigin-spatial-navigation";
 import ListContainer from "../../components/ListContainer/ListContainer";
 import Banner from "../../components/Banner";
+import HlsPlayer from "../hlsPlayer";
+
 
 const Home = () => {
   const { pageData, loading, error } = usePageData(`${CONSTANTS.BASE_URL}/v0/app/content/home`);
@@ -42,10 +44,14 @@ const Home = () => {
     }
   }, []);
 
+
+  console.log(pageData?.[currentSelectedItem]?.trailer,"pageData?.[currentSelectedItem]")
+  
   return (
     <Fragment>
       <FocusContext.Provider value={focusKey}>
         <div ref={ref} className={`home-page`}>
+        <HlsPlayer videoUrl={pageData?.[currentSelectedItem]?.trailer} fromBanner={true}/>
         <Banner listData={pageData?.[currentSelectedItem]}/>
           {pageData && (
             <ListContainer

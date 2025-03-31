@@ -8,6 +8,7 @@ import { FocusableButton } from "../../components/button";
 import { getlocaliseText } from "../../utils/localisation";
 import { DropDown } from "../../components/dropDown";
 import { TextBox } from "../../components/textBox/index";
+import backgroundImage from "../../assets/image/backgroundImage.png";
 import {
   getLanguage,
   getParentalLock,
@@ -356,7 +357,7 @@ const Profile = (props) => {
               {getlocaliseText("settingsPageLOGOUT", "Logout")}
             </FocusableButton>
           </div>
-          <div className="SelectedMenuViewer">
+          <div className="SelectedMenuViewer"  style={{ backgroundImage: `url(${backgroundImage})` }}>
             {/* {selectedMenu == "parentalLock" && <ParentalLock />}*/}
             {selectedMenu == "language" && <LanguageSetter />} 
           </div>
