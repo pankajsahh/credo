@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { memo, useEffect, useRef } from "react";
 import "./index.scss"
 import StarRating from "../StarRating";
 import { FocusableTextButton } from "../textButton";
@@ -36,4 +36,4 @@ const Banner = (props) => {
   );
 };
 
-export default Banner;
+export default memo(Banner);

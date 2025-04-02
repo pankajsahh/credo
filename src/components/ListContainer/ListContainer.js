@@ -1,4 +1,4 @@
-import React, { Fragment, useCallback, useEffect } from "react";
+import React, { Fragment, memo, useCallback, useEffect } from "react";
 import "./index.scss";
 import List from "../List/index";
 import {
@@ -48,4 +48,4 @@ const ListContainer = (props) => {
   );
 };
 
-export default ListContainer;
+export default memo(ListContainer);

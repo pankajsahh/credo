@@ -10,6 +10,7 @@ import { FocusContext, useFocusable } from "@noriginmedia/norigin-spatial-naviga
 import ListContainer from "../../components/ListContainer/ListContainer";
 import Banner from "../../components/Banner";
 import HlsPlayer from "../hlsPlayer";
+import Player from "../Player/Player";
 
 
 const Home = () => {
@@ -18,6 +19,7 @@ const Home = () => {
   const [currentSelectedItem, setCurrentSelectedItem] = useState(0);
   const { ref, focusKey } = useFocusable({})
   const listItemRef = useRef();
+
   const popupCallback = (type) => {
     switch (type) {
       case "done":
@@ -39,19 +41,24 @@ const Home = () => {
 
   useEffect(() => {
     document.addEventListener("keydown",  onBackBtn);
+    
     return () => {
       document.removeEventListener("keydown", onBackBtn);
     }
   }, []);
 
-
-  console.log(pageData?.[currentSelectedItem]?.trailer,"pageData?.[currentSelectedItem]")
   
+
+
+  // CONSTANTS.VIDEOURL =pageData?.[currentSelectedItem]?.trailer;
+  console.log(pageData?.[currentSelectedItem]?.trailer,"players?.trailer")
+
   return (
     <Fragment>
+    {pageData?.[currentSelectedItem]?.trailer  &&  <Player videoUrl={pageData?.[currentSelectedItem]?.trailer} fromBanner={true}/>}
       <FocusContext.Provider value={focusKey}>
         <div ref={ref} className={`home-page`}>
-        <HlsPlayer videoUrl={pageData?.[currentSelectedItem]?.trailer} fromBanner={true}/>
+        
         <Banner listData={pageData?.[currentSelectedItem]}/>
           {pageData && (
             <ListContainer

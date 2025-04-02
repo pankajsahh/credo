@@ -12,17 +12,15 @@
   padding: 0;
   font-size: 0.8333333333vw;
   color: #fff;
-  font-family: sans-serif;
   // display: flex;
   // flex-direction: column;
   background-color: #151515;
-  width: 1216px;
+  width: 1165px;
   
   .error-message {
     font-size: functions.get-vw(42px);
     font-weight: 500;
     color: #ffffff;
-    font-family: Poppins-SemiBold;
     text-align: center;
   }
 }

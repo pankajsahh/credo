@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { memo, useEffect, useRef, useState } from "react";
 import { bindActionCreators, compose } from "redux";
 import { connect } from "react-redux";
 import "./index.scss";
@@ -14,8 +14,6 @@ import Fforward from "../../assets/image/player/fforward.png";
 import captionIcon from "../../assets/image/player/subtitles.png";
 import Rewind from "../../assets/image/player/rewind.png";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
-
-import axios from "axios";
 import { DataPopup } from "../../components/Popup/DataPopup/DataPopup";
 let seekTime = 0;
 let lastTime = 0;
@@ -24,6 +22,13 @@ let pullingTime = null;
 let currentTime = 0;
 let track = null;
 const Player = (props) => {
+  let playerURL = props?.videoUrl 
+  if(props.location.state?.playerData?.isFullscreenPlayer) 
+  {
+    playerURL = props.location.state?.playerData?.url
+  }
+
+  console.log(playerURL,"playerURL")
   const [state, setState] = useState({
     isLoader: true,
     networkPopup: false,
@@ -31,11 +36,11 @@ const Player = (props) => {
     isSkipIntroBtn: false,
     selectedLanguage: "",
     popupType: "",
-    video_url: "https://credo-media-output.s3.us-east-1.amazonaws.com/bdefe12eb52a7fd5-afed107439aa6bd8-839abef27451aa89/bdefe12eb52a7fd5-afed107439aa6bd8-839abef27451aa89.m3u8",
     title: props?.location?.state?.playerData?.title,
   });
 
-  const fromBanner =props?.fromBanner
+
+  const fromBanner = props?.fromBanner;
   const [showCCselector, setShowCCSelector] = useState(false);
   const playerType = props?.location?.state?.playerType;
   const playerRef = useRef(null);
@@ -51,7 +56,7 @@ const Player = (props) => {
   let controlTimeout = useRef(null);
 
   useEffect(() => {
-    if(!fromBanner) props.showMenu({ showMenu: false });
+    if (!fromBanner) props.showMenu({ showMenu: false });
     if (dummy.current && !state.popupType) {
       dummy.current.focus();
     }
@@ -60,12 +65,12 @@ const Player = (props) => {
     checkNetworkStatus();
 
     return () => {
-      if(!fromBanner) props.showMenu({ showMenu: false });
+      if (!fromBanner) props.showMenu({ showMenu: false });
       destroyPlayer();
       window.removeEventListener("online", online);
       window.removeEventListener("offline", offline);
     };
-  }, []);
+  }, [playerURL]);
 
   useEffect(() => {
     if (props.menu.showMenu && !fromBanner) {
@@ -78,11 +83,12 @@ const Player = (props) => {
     ) {
       dummy.current.focus();
     }
-  }, [props?.videoUrl]);
+  }, []);
 
   const initialisePlayer = async () => {
-    // destroyPlayer();
-    const url = state.video_url;
+    destroyPlayer();
+    const url = playerURL;
+    if(!url) return
     player.current = new VideoPlayer({
       url,
       banner: "",
@@ -90,23 +96,23 @@ const Player = (props) => {
       subtitles: props.location.state?.playerData?.subtitles,
       playerCallback,
     });
-     player.current.init();
-    if(fromBanner)
-      {
-        try {
-           player.current.play();
-          console.log("Video started playing!");
-        } catch (error) {
-          console.error("Autoplay failed:", error);
-        }
-      } 
+    player.current.init();
+    if (fromBanner) {
+      try {
+        player.current.play();
+        console.log("Video started playing!");
+      } catch (error) {
+        console.error("Autoplay failed:", error);
+      }
+    }
     if (props.location.state?.resumeFrom)
       player.current.seek(props.location.state?.resumeFrom);
   };
 
   const videoEndedEvent = () => {
     // props.navigate(-1);
-    initialisePlayer()
+    // initialisePlayer();
+    // player?.current?.play();
   };
 
   const playerCallback = (type, current, duration) => {
@@ -116,12 +122,14 @@ const Player = (props) => {
         break;
       case "LOADED_METADATA":
         controlVisibility();
-        if(!fromBanner) document.querySelector(".total-time").textContent = toHHMMSS(duration);
+        if (!fromBanner)
+          document.querySelector(".total-time").textContent =
+            toHHMMSS(duration);
         setState((prevState) => ({ ...prevState, isLoader: false }));
         if (!player.current.isPaused()) {
-          playpause.current.classList.remove("pause");
-          playpause.current.classList.add("play");
-          playpause.current.focus();
+          playpause?.current?.classList?.remove("pause");
+          playpause?.current?.classList?.add("play");
+          playpause?.current?.focus();
         } else {
           player.current.play();
           playpause.current.focus();
@@ -213,35 +221,35 @@ const Player = (props) => {
   };
 
   const updateWatchTime = (cTime) => {
-    // if (window.navigator.onLine) {
-    //   if (playerType == "movie") {
-    //     axios.post(
-    //       `${CONSTANTS.BASE_URL}/common/recently/movies`,
-    //       new URLSearchParams({
-    //         video_id: props.location.state?.playerData?.id,
-    //         seconds: parseInt(cTime, 10),
-    //       }),
-    //       {
-    //         headers: {
-    //           Authorization: `Bearer ${props.auth.token}`,
-    //         },
-    //       }
-    //     );
-    //   } else if (playerType == "series") {
-    //     axios.post(
-    //       `${CONSTANTS.BASE_URL}/common/recently/episodes`,
-    //       new URLSearchParams({
-    //         episode_id: props.location.state?.playerData?.id,
-    //         seconds: parseInt(cTime, 10),
-    //       }),
-    //       {
-    //         headers: {
-    //           Authorization: `Bearer ${props.auth.token}`,
-    //         },
-    //       }
-    //     );
-    //   }
-    // }
+    if (window.navigator.onLine) {
+      if (playerType == "movie") {
+        axios.post(
+          `${CONSTANTS.BASE_URL}/common/recently/movies`,
+          new URLSearchParams({
+            video_id: props.location.state?.playerData?.id,
+            seconds: parseInt(cTime, 10),
+          }),
+          {
+            headers: {
+              Authorization: `Bearer ${props.auth.token}`,
+            },
+          }
+        );
+      } else if (playerType == "series") {
+        axios.post(
+          `${CONSTANTS.BASE_URL}/common/recently/episodes`,
+          new URLSearchParams({
+            episode_id: props.location.state?.playerData?.id,
+            seconds: parseInt(cTime, 10),
+          }),
+          {
+            headers: {
+              Authorization: `Bearer ${props.auth.token}`,
+            },
+          }
+        );
+      }
+    }
   };
 
   const skipIntroClick = () => {
@@ -510,7 +518,7 @@ const Player = (props) => {
       case KEY.BACK:
       case KEY.STOP:
         destroyPlayer();
-        if(!fromBanner) props.showMenu({ showMenu: false });
+        if (!fromBanner) props.showMenu({ showMenu: false });
         props.navigate(-1);
         break;
     }
@@ -539,7 +547,7 @@ const Player = (props) => {
         skipIntroClick();
         break;
       case "captions":
-        setShowCCSelector(()=>{
+        setShowCCSelector(() => {
           disablePlayerControls();
           return true;
         });
@@ -564,7 +572,7 @@ const Player = (props) => {
       case KEY.STOP:
       case KEY.BACK:
         destroyPlayer();
-        if(!fromBanner) props.showMenu({ showMenu: false });
+        if (!fromBanner) props.showMenu({ showMenu: false });
         props.navigate(-1);
         break;
       case KEY.FORWARD:
@@ -715,40 +723,41 @@ const Player = (props) => {
           Skip Intro
         </div>
       ) : null}
-      {!fromBanner && <div className="player-controls" ref={playerControlsRef}>
-        <div className="media-controls" section="controls">
-          <img
-            className="play"
-            id="play-pause"
-            name="playpause"
-            tabIndex={0}
-            width={15}
-            height={15}
-            ref={playpause}
-            onKeyDown={keyDownHandler}
-            onClick={clickHandler}
-            src={!isPlayerPaused ? Pause : Play}
-            alt=""
-          />
-          <img
-            src={Rewind}
-            className="rewind"
-            id="rewind"
-            name="rewind"
-            tabIndex={0}
-            onKeyDown={keyDownHandler}
-            onClick={clickHandler}
-          />
-          <img
-            src={Fforward}
-            className="forward"
-            id="forward"
-            name="forward"
-            tabIndex={0}
-            onKeyDown={keyDownHandler}
-            onClick={clickHandler}
-          />
-          <img
+      {!fromBanner && (
+        <div className="player-controls" ref={playerControlsRef}>
+          <div className="media-controls" section="controls">
+            <img
+              className="play"
+              id="play-pause"
+              name="playpause"
+              tabIndex={0}
+              width={15}
+              height={15}
+              ref={playpause}
+              onKeyDown={keyDownHandler}
+              onClick={clickHandler}
+              src={!isPlayerPaused ? Pause : Play}
+              alt=""
+            />
+            <img
+              src={Rewind}
+              className="rewind"
+              id="rewind"
+              name="rewind"
+              tabIndex={0}
+              onKeyDown={keyDownHandler}
+              onClick={clickHandler}
+            />
+            <img
+              src={Fforward}
+              className="forward"
+              id="forward"
+              name="forward"
+              tabIndex={0}
+              onKeyDown={keyDownHandler}
+              onClick={clickHandler}
+            />
+            {/* <img
             src={captionIcon}
             className="captions"
             id="captions"
@@ -756,21 +765,21 @@ const Player = (props) => {
             tabIndex={0}
             onKeyDown={keyDownHandler}
             onClick={clickHandler}
-          />
-        </div>
-        <div className="time-controls">
-          <div
-            className="seekbar-wrapper"
-            name="seekbar"
-            section="seekbar"
-            tabIndex={0}
-            ref={seekbar}
-            onKeyDown={keyDownHandler}
-            onClick={progressClickHandler}
-          >
-            <div className="seekbar-progress" />
+          /> */}
           </div>
-          {track && track.length > 0 ? (
+          <div className="time-controls">
+            <div
+              className="seekbar-wrapper"
+              name="seekbar"
+              section="seekbar"
+              tabIndex={0}
+              ref={seekbar}
+              onKeyDown={keyDownHandler}
+              onClick={progressClickHandler}
+            >
+              <div className="seekbar-progress" />
+            </div>
+            {/* {track && track.length > 0 ? (
             <span
               className={`closed-caption ${state.subtitlesOn ? "active" : ""}`}
               name="closed-caption"
@@ -779,15 +788,16 @@ const Player = (props) => {
               onKeyDown={keyDownHandler}
               onClick={clickHandler}
             ></span>
-          ) : null}
-          <div className="time">
-            <div className="current-time">00:00:00</div>
-            <span className="saperator">/</span>
-            <div className="total-time">00:00:00</div>
+          ) : null} */}
+            <div className="time">
+              <div className="current-time">00:00:00</div>
+              <span className="saperator">/</span>
+              <div className="total-time">00:00:00</div>
+            </div>
           </div>
         </div>
-      </div>}
-      
+      )}
+
       {state.popupType === "network" ? (
         <Popup
           keyDownHandler={networkPopupKeyDown}
@@ -805,7 +815,7 @@ const Player = (props) => {
       />
       {state.isLoader ? <Loader /> : null}
 
-      {state.popupType === "error" ? (
+      {state.popupType === "error" && !fromBanner ? (
         <Popup
           style={{ justifyContent: "center" }}
           keyDownHandler={networkPopupKeyDown}
@@ -817,16 +827,19 @@ const Player = (props) => {
       {showCCselector ? (
         <DataPopup
           style={{ justifyContent: "center" }}
-          popupData={['OFF',...Object.keys(props.location.state?.playerData?.subtitles)]}
-          popupCallback={(e,option) => {
-            if("OFF"==option.value){
+          popupData={[
+            "OFF",
+            ...Object.keys(props.location.state?.playerData?.subtitles),
+          ]}
+          popupCallback={(e, option) => {
+            if ("OFF" == option.value) {
               enableCC("");
-            }else{
-              enableCC(option.value)
+            } else {
+              enableCC(option.value);
             }
             setShowCCSelector(false);
             EnablePlayerControls();
-            if(playpause.current) playpause.current.focus();
+            if (playpause.current) playpause.current.focus();
           }}
         />
       ) : null}
@@ -865,7 +878,6 @@ function withRouter(Component) {
   };
 }
 
-export default compose(
-  connect(mapStateToProps, mapDispatchToProps),
-  withRouter
-)(Player);
+export default 
+  compose(connect(mapStateToProps, mapDispatchToProps), withRouter)(Player)
+;

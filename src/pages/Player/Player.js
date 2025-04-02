@@ -8,9 +8,9 @@ import Subtitle from "../../components/Subtitle";
 import { setFocus } from "@noriginmedia/norigin-spatial-navigation";
 import { getlocaliseText } from "../../utils/localisation";
 let currentTime = 0;
-const Player = () => {
+const Player = (props) => {
   const navigate = useNavigate();
-  const menu = useSelector((state) => state.menu);
+  // const menu = useSelector((state) => state.menu);
   const [isLoader, setIsLoader] = useState(false);
   const [networkMessage, setNetworkMessage] = useState(
     "Please check internet connection."
@@ -47,9 +47,9 @@ const Player = () => {
     cleanupPlayer();
     try {
       player.current = new VideoPlayer({
-        url: menu?.selectedLiveData?.url,
+        url: props?.videoUrl,
         banner: "",
-        title: menu?.selectedLiveData?.title || "",
+        title:  "",
         playerCallback: playerCallback,
         currentTime: currentTime,
       });
@@ -61,10 +61,10 @@ const Player = () => {
     }
   };
   useEffect(() => {
-    if (menu?.selectedLiveData?.url) {
+    if (props?.videoUrl) {
       setupPlayer();
     }
-  }, [menu?.selectedLiveData?.url]);
+  }, [props?.videoUrl]);
 
   const playerCallback = (type, current, duration) => {
     // Ignore callbacks if player is being cleaned up
@@ -87,8 +87,9 @@ const Player = () => {
         handleTimeUpdate(current, duration);
         break;
       case "ENDED":
-        cleanupPlayer();
-        navigate("/home");
+        player.current.play();
+        // cleanupPlayer();
+        // navigate("/home");
         break;
       case "ERROR":
         if (current?.code === 4) {
