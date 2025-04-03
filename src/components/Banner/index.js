@@ -18,9 +18,9 @@ const Banner = (props) => {
       <div className="banner-description">
         {bannerData?.listData?.description?.en}
       </div>
-      <div className="banner-rating">
+      {/* <div className="banner-rating">
         <StarRating rating={4} />
-      </div>
+      </div> */}
       <div className="banner-buttons">
       {amount !="" && <FocusableButton className="watchNowBtn" onClick={() => {}}>
           <img src={playIcon} alt="" className="watchNowBtnPlayIcon"/>{ `Watch Now for ${amount}`}

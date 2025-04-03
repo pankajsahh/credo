@@ -20,6 +20,7 @@ import Series from "../../assets/image/navIcons/tve.svg";
 import settingIcon from "../../assets/image/navIcons/settings.svg";
 import searchIcon from "../../assets/image/navIcons/search.svg";
 import profileIcon from "../../assets/image/navIcons/search.svg";
+import largeMenuBackground from "../../assets/image/backgroundImage.png"
 import {
   FocusContext,
   useFocusable,
@@ -40,14 +41,14 @@ function MenuItems({ menuClick, isFocused, item, itemIndex }) {
     switch (menuName) {
       case "home":
         return homeIcon;
-      case "live":
-        return liveIcon;
-      case "movies":
-        return movieIcon;
-      case "series":
-        return Series;
-      case "favorites":
-        return loveIcon;
+      // case "live":
+      //   return liveIcon;
+      // case "movies":
+      //   return movieIcon;
+      // case "series":
+      //   return Series;
+      // case "favorites":
+      //   return loveIcon;
       case "search":
         return searchIcon;
       case "auth":
@@ -68,7 +69,7 @@ function MenuItems({ menuClick, isFocused, item, itemIndex }) {
       <li
         role="none"
         key={item.type_id}
-        style={itemIndex == 0 ? { marginTop: "100px" } : {}}
+        style={itemIndex == 0 ? { marginTop: "50px" } : {}}
         className={`menu-item ${focused ? "active" : ""}`}
         ref={ref}
         tabIndex={0}
@@ -182,6 +183,12 @@ function Menu() {
     (state) => state.menu
   );
 
+  const {email} = useSelector(
+    (state) => state.auth
+  );
+
+  console.log(email,"email ")
+
   const navigate = useNavigate();
   const location = useLocation();
   const clickHandler = (menu) => {
@@ -225,9 +232,9 @@ function Menu() {
       <div ref={ref} className={`menu-container small `}>
         <ul
           className={`menu-list ${mode}`}
-          style={{ top: isKeyboardOpen ? "200px" : "0px" }}
+          style={mode == "large" ?{ top: isKeyboardOpen ? "200px" : "0px" , backgroundImage: `url(${largeMenuBackground})`}:{top: isKeyboardOpen ? "200px" : "0px"}}
         >
-          <div className="BrandLogo">
+          {/* <div className="BrandLogo">
             {mode == "large" && (
               <img width={164} height={34} src={BrandLogo} alt="BrandLogo" />
             )}
@@ -239,7 +246,15 @@ function Menu() {
                 alt="BrandLogoSmall"
               />
             )}
-          </div>
+          </div> */}
+          {mode=="large" && 
+          <div className="circle-info">
+            <div className="circle">{email?.[0]?.toUpperCase()}</div>
+            <div>
+            <div className="info-name">Michael</div>
+            <div className="info-email">{email}</div>
+            </div>
+            </div>}
           {settingsTab && <div className="SettingText">Settings</div>}
           {settingsTab && mode == "large" && (
             <div className="RepArrow">

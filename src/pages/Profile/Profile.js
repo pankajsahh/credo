@@ -295,14 +295,14 @@ const Profile = (props) => {
     let menuDiv = document.getElementsByClassName("menu-list");
     if (rootDiv && menuDiv.length > 0) {
       rootDiv.style.background = "black";
-      menuDiv[0].style.background = "black";
+      // menuDiv[0].style.background = "black";
     }
     return () => {
       let rootDiv = document.getElementById("root");
       let menuDiv = document.getElementsByClassName("menu-list");
       if (rootDiv && menuDiv.length > 0) {
         rootDiv.style.background = "#151515";
-        menuDiv[0].style.background = "#151515";
+        // menuDiv[0].style.background = "#151515";
       }
     };
   }, []);

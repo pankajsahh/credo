@@ -11,6 +11,7 @@ import ListContainer from "../../components/ListContainer/ListContainer";
 import Banner from "../../components/Banner";
 import HlsPlayer from "../hlsPlayer";
 import Player from "../Player/Player";
+import logo from "../../assets/image/credoHeading.png";
 
 
 const Home = () => {
@@ -56,6 +57,9 @@ const Home = () => {
   return (
     <Fragment>
     {pageData?.[currentSelectedItem]?.trailer  &&  <Player videoUrl={pageData?.[currentSelectedItem]?.trailer} fromBanner={true}/>}
+    <div className="home-leftLogo">
+    <img src={logo} alt="" className="credoLOGO"/>
+    </div>
       <FocusContext.Provider value={focusKey}>
         <div ref={ref} className={`home-page`}>
         

@@ -6,7 +6,15 @@
 *::-webkit-scrollbar {
   width: 0px;
 }
-
+.home-leftLogo{
+  position: absolute;
+    z-index: 2;
+    left: 32px;
+    top: 32px;
+    .credoLOGO{
+      width: 112px;
+    }
+}
 .home-page {
   position: relative;
   padding: 0;
