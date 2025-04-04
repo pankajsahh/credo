@@ -17,6 +17,8 @@ import Favorites from "./pages/Favorites";
 import { setParentalLock, setParentalLockNumber } from "./utils/util";
 import Login from "./pages/Login";
 import AccountDetail from "./pages/AccountDetail";
+import Documentaries from "./pages/Documentaries";
+import Movies from "./pages/Movies";
 
 export const noMenuRoute = [
   "/",
@@ -59,6 +61,10 @@ const ModuleMapper = ({ moduleName }) => {
       return <Search />;
     case "Home":
       return <Home />;
+    case "Documentaries":
+      return <Documentaries/>
+    case "Movies":
+      return <Movies/>
     case "Splash":
       return <Splash />;
     case "SeriesDetailPage":
@@ -160,6 +166,16 @@ export default () => {
                 path="/home"
                 element={<ModuleMapperWithBack moduleName="Home" />}
                 key="home"
+              />
+              <Route
+                path="/documentaries"
+                element={<ModuleMapperWithBack moduleName="Documentaries" />}
+                key="documentaries"
+              /> 
+              <Route
+                path="/movies"
+                element={<ModuleMapperWithBack moduleName="Movies" />}
+                key="movies"
               /> 
               <Route
                 path="/login"

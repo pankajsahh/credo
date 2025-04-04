@@ -54,8 +54,8 @@ const RecentListItem = ({ listData, focusHandler, isFocused, itemIndex, }) => {
       style={{ marginLeft: itemIndex !== 0 ? "10px" : "0px" }}
     >
       <img
-        width={cardWidth}
-        height={136}
+        width={focused ?232: 191 }
+        height={focused?170:136}
         src={listData?.thumbnail || placeholder}
         onError={({ currentTarget }) => {
           currentTarget.onerror = null; // prevents looping

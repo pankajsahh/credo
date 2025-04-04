@@ -24,6 +24,9 @@
   // flex-direction: column;
   background-color: #151515;
   width: 1165px;
+  #video-player_html5_api{
+    filter: brightness(0.8);
+  }
   
   .error-message {
     font-size: functions.get-vw(42px);

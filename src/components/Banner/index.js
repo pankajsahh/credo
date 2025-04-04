@@ -25,12 +25,12 @@ const Banner = (props) => {
       {amount !="" && <FocusableButton className="watchNowBtn" onClick={() => {}}>
           <img src={playIcon} alt="" className="watchNowBtnPlayIcon"/>{ `Watch Now for ${amount}`}
         </FocusableButton> }
-        {
+        {/* {
           bannerData?.listData?.trailer &&  
           <FocusableTextButton className="CodeSubmit" onClick={() => {}}>
           Trailer
         </FocusableTextButton>
-        }
+        } */}
       </div>
     </div>
   );

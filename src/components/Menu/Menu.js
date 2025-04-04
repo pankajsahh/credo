@@ -8,7 +8,7 @@ import {
   setLastActiveListItem,
   setMenuMode,
 } from "../../modules/menu/menu.action";
-import homeIcon from "../../assets/image/navIcons/home.svg";
+import homeIcon from "../../assets/credoAssets/home-icon.png";
 import Info from "../../assets/image/navIcons/search.svg";
 import Mail from "../../assets/image/navIcons/search.svg";
 import Tos from "../../assets/image/navIcons/search.svg";
@@ -17,10 +17,11 @@ import liveIcon from "../../assets/image/navIcons/live.svg";
 import loveIcon from "../../assets/image/navIcons/love.svg";
 import movieIcon from "../../assets/image/navIcons/movie.svg";
 import Series from "../../assets/image/navIcons/tve.svg";
-import settingIcon from "../../assets/image/navIcons/settings.svg";
-import searchIcon from "../../assets/image/navIcons/search.svg";
+import settingIcon from "../../assets/credoAssets/settings-icon.svg";
+import searchIcon from "../../assets/credoAssets/search-icon.svg";
 import profileIcon from "../../assets/image/navIcons/search.svg";
 import largeMenuBackground from "../../assets/image/backgroundImage.png"
+import accountsIcon from "../../assets/credoAssets/accounts-icon.svg";
 import {
   FocusContext,
   useFocusable,
@@ -49,6 +50,8 @@ function MenuItems({ menuClick, isFocused, item, itemIndex }) {
       //   return Series;
       // case "favorites":
       //   return loveIcon;
+      case "accounts":
+        return accountsIcon;
       case "search":
         return searchIcon;
       case "auth":
@@ -76,21 +79,24 @@ function MenuItems({ menuClick, isFocused, item, itemIndex }) {
         onClick={() => menuClick(item.type_id)}
       >
         <div className="LogoCover">
-          <img
+        {
+          findIcons(item.type_id) &&  <img
             width={48}
             height={48}
             style={
               focused
                 ? {
                     padding: "7px",
-                    background: "#179EFB",
                     borderRadius: "10px",
+                    color:"#EAA815 !important",
                   }
                 : { padding: "7px", color: "white" }
             }
             src={findIcons(item.type_id)}
             alt={item.type_id}
           />
+        }
+         
         </div>
         <span className={`title ${focused ? "active" : ""}`}>{item.name}</span>
       </li>
@@ -150,7 +156,7 @@ function SettingItems({
               focused
                 ? {
                     padding: "7px",
-                    background: "#179EFB",
+                    color:"#EAA815 !important",
                     borderRadius: "10px",
                   }
                 : { padding: "7px", color: "white" }
@@ -227,12 +233,14 @@ function Menu() {
       type_id: "contact",
     },
   ];
+
+  console.log(menuData,"menuData menuData" )
   return (
     <FocusContext.Provider value={focusKey}>
       <div ref={ref} className={`menu-container small `}>
         <ul
           className={`menu-list ${mode}`}
-          style={mode == "large" ?{ top: isKeyboardOpen ? "200px" : "0px" , backgroundImage: `url(${largeMenuBackground})`}:{top: isKeyboardOpen ? "200px" : "0px"}}
+          style={mode == "large" ?{ top: isKeyboardOpen ? "200px" : "0px" , backgroundImage: `url(${largeMenuBackground})`}:{top: isKeyboardOpen ? "200px" : "80px"}}
         >
           {/* <div className="BrandLogo">
             {mode == "large" && (
@@ -261,10 +269,11 @@ function Menu() {
               <img  width={32} height={42} src={LeftArrow} alt="LeftArrow" />
             </div>
           )}
-          {!settingsTab &&
+          {!settingsTab  &&
             menuData?.length &&
             menuData.map((item, index) => {
-              return (
+              if(mode=="small" && item.icon !="" ){
+                return (
                 <MenuItems
                   itemIndex={index}
                   key={item.type_id}
@@ -273,6 +282,17 @@ function Menu() {
                   menuClick={clickHandler}
                 />
               );
+              }else if(mode=="large"){
+                return (
+                <MenuItems
+                  itemIndex={index}
+                  key={item.type_id}
+                  item={item}
+                  isFocused={location.pathname == `/${item.type_id}`}
+                  menuClick={clickHandler}
+                />
+              );
+              }
             })}
           {settingsTab &&
             settingsTabs?.map((item, index) => {

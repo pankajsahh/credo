@@ -31,9 +31,21 @@ const Splash = (props) => {
       },
       {
         id: 2,
+        name: "Documentaries",
+        icon: "",
+        type_id: "documentaries",
+      },
+      {
+        id: 3,
+        name: "Movies",
+        icon: "",
+        type_id: "movies",
+      },
+      {
+        id: 4,
         name: "Account",
-        icon: "searchIcon",
-        type_id: "account",
+        icon: "accounts",
+        type_id: "accounts",
       },
       // {
       //   id: 2,
@@ -67,10 +79,10 @@ const Splash = (props) => {
       },
       
       {
-        id: 7,
+        id: 6,
         name: "Settings",
-        icon: "profileIcon",
-        type_id: "auth",
+        icon: "SettingIcon",
+        type_id: "settings",
       },
     ]);
     dispatch(setMenuData({ menuData: arr }));
