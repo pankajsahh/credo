@@ -4,10 +4,11 @@ import { useSelector } from "react-redux";
 import Login from "../Login";
 import Profile from "../Profile";
 import SignUp from "../SignUp";
+import Home from "../Home";
 
 const Auth = (props) => {
-  const { _id } = useSelector((state) => state.auth);
-  return <Fragment>{!_id ? <SignUp /> : <Profile />}</Fragment>;
+  const { token } = useSelector((state) => state.auth);
+  return <Fragment>{!token ? <SignUp /> : <Home/>}</Fragment>;
 };
 
 export default Auth;

@@ -21,7 +21,6 @@ import Documentaries from "./pages/Documentaries";
 import Movies from "./pages/Movies";
 
 export const noMenuRoute = [
-  "/",
   "/auth",
   "/login",
   "/movieDetails",
@@ -190,6 +189,7 @@ export default () => {
             <Route
               path="/"
               element={<ModuleMapperWithBack moduleName="Auth" />}
+              key="login"
             />  
             {/* <Route path="*" element={<NotFound />} /> */}
           </Routes>

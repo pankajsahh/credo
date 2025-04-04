@@ -44,8 +44,8 @@ const Splash = (props) => {
       {
         id: 4,
         name: "Account",
-        icon: "accounts",
-        type_id: "accounts",
+        icon: "account",
+        type_id: "account",
       },
       // {
       //   id: 2,

@@ -51,7 +51,7 @@ function MenuItems({ menuClick, isFocused, item, itemIndex }) {
       //   return Series;
       // case "favorites":
       //   return loveIcon;
-      case "accounts":
+      case "account":
         return accountsIcon;
       case "search":
         return searchIcon;
