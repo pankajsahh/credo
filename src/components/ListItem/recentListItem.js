@@ -32,13 +32,13 @@ const RecentListItem = ({ listData, focusHandler, isFocused, itemIndex, }) => {
     //   },
     // });
 
-    console.log("clickHandler")
-    navigate("/player", {
-      state: {
-        playerType:"movie",
-        playerData:{url:listData?.trailer,isFullscreenPlayer:true},
-      },
-    });
+    // console.log("clickHandler")
+    // navigate("/player", {
+    //   state: {
+    //     playerType:"movie",
+    //     playerData:{url:listData?.trailer,isFullscreenPlayer:true},
+    //   },
+    // });
   };
   useEffect(() => {
     if (isFocused) {

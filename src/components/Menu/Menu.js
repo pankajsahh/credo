@@ -22,6 +22,7 @@ import searchIcon from "../../assets/credoAssets/search-icon.svg";
 import profileIcon from "../../assets/image/navIcons/search.svg";
 import largeMenuBackground from "../../assets/image/backgroundImage.png"
 import accountsIcon from "../../assets/credoAssets/accounts-icon.svg";
+import logo from "../../assets/image/credoHeading.png";
 import {
   FocusContext,
   useFocusable,
@@ -259,7 +260,7 @@ function Menu() {
           <div className="circle-info">
             <div className="circle">{email?.[0]?.toUpperCase()}</div>
             <div>
-            <div className="info-name">Michael</div>
+            {/* <div className="info-name">Michael</div> */}
             <div className="info-email">{email}</div>
             </div>
             </div>}
@@ -308,6 +309,10 @@ function Menu() {
               );
             })}
         </ul>
+        {mode=="large" && 
+         <div className="menu-largeLogo">
+            <img src={logo} alt="" className="credoLOGO"/>
+            </div>}
       </div>
     </FocusContext.Provider>
   );
