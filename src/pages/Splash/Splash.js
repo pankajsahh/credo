@@ -1,6 +1,6 @@
-import React, { memo, useEffect } from "react";
+import React, { memo, useEffect, useState } from "react";
 import { bindActionCreators, compose } from "redux";
-import { connect, useDispatch } from "react-redux";
+import { connect, useDispatch, useSelector } from "react-redux";
 import { hideSplash } from "../../modules/splash/splash.actions";
 import {
   showMenu,
@@ -17,11 +17,10 @@ import "./index.scss";
 import { getlocaliseText } from "../../utils/localisation";
 
 const Splash = (props) => {
-  useEffect(() => {
-    fetchData();
-  }, []);
-  const dispatch = useDispatch();
-  const fetchData = async () => {
+  
+  const { token } = useSelector((state) => state.auth);
+
+   const categoryListApi = async()=>{
     let arr = getlocaliseText("menu", [
       {
         id: 1,
@@ -29,48 +28,24 @@ const Splash = (props) => {
         icon: "homeIcon",
         type_id: "home",
       },
-      {
-        id: 2,
-        name: "Documentaries",
-        icon: "",
-        type_id: "documentaries",
-      },
-      {
-        id: 3,
-        name: "Movies",
-        icon: "",
-        type_id: "movies",
-      },
+      // {
+      //   id: 2,
+      //   name: "Documentaries",
+      //   icon: "",
+      //   type_id: "documentaries",
+      // },
+      // {
+      //   id: 3,
+      //   name: "Movies",
+      //   icon: "",
+      //   type_id: "movies",
+      // },
       {
         id: 4,
         name: "Account",
         icon: "account",
         type_id: "account",
       },
-      // {
-      //   id: 2,
-      //   name: "Live",
-      //   icon: "liveIcon",
-      //   type_id: "live",
-      // },
-      // {
-      //   id: 3,
-      //   name: "Movies",
-      //   icon: "movieIcon",
-      //   type_id: "movies",
-      // },
-      // {
-      //   id: 3,
-      //   name: "Series",
-      //   icon: "SeriesIcon",
-      //   type_id: "series",
-      // },
-      // {
-      //   id: 4,
-      //   name: "Favorites",
-      //   icon: "loveIcon",
-      //   type_id: "favorites",
-      // },
       {
         id: 5,
         name: "Search",
@@ -85,6 +60,41 @@ const Splash = (props) => {
         type_id: "settings",
       },
     ]);
+    console.log(token,"token")
+    if(token)
+    {
+      console.log(token,"token token")
+      const data = await fetch(`${CONSTANTS.BASE_URL}/v0/app/category`, {
+      method: 'GET',
+      headers: {
+        'Authorization': `${token}` 
+      }
+    });
+    const result = await data.json();
+    
+    result?.map((e)=>{
+      return {
+        id:e?._id,
+        name:e?.category_name,
+        icon: "",
+        type_id: e?.category_name,
+      }
+    }
+  )?.reverse()?.forEach(element => {
+    arr?.splice(1,0,element)
+  });
+    }
+    return arr
+  }
+
+
+  useEffect(() => {
+    fetchData();
+  }, [token]);
+  const dispatch = useDispatch();
+  const fetchData = async () => {
+    let arr = await categoryListApi();
+    console.log("spash")
     dispatch(setMenuData({ menuData: arr }));
     dispatch(showMenu({ showMenu: true }));
     // setSelectedMenu({ selectedMenu: arr[0].type_id });

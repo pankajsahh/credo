@@ -12,22 +12,24 @@ import Banner from "../../components/Banner";
 import HlsPlayer from "../hlsPlayer";
 import Player from "../Player/Player";
 import logo from "../../assets/image/credoHeading.png";
+import { useSelector } from "react-redux";
+import { useLocation } from "react-router-dom";
 
 
 const Documentaries = () => {
-    console.log("DOcumentaries Page Loaded")
-  const { pageData, loading, error } = usePageData(`${CONSTANTS.BASE_URL}/v0/app/content`);
+    console.log("DOcumentaries Page Loaded");
+
   const [exitPopup, setExitPopup] = useState(false);
   const [currentSelectedItem, setCurrentSelectedItem] = useState(0);
+  const { token } = useSelector((state) => state.auth);
   const { ref, focusKey } = useFocusable({})
   const listItemRef = useRef();
+  const location = useLocation();
+  console.log(location,"location")
+  const { pageData, loading, error } = usePageData(`${CONSTANTS.BASE_URL}/v0/app/content/category/${location?.state?.categoryId}`);
 
-//   console.log(pageData.filter((e)=>{return e.category.category_name == "Documentaries"}),"DOcumentaries Page PageData")
-const filteredDocumentaries = pageData?.filter(item => 
-    item.category && item.category.category_name === "Documentaries"
-);
 
-console.log(filteredDocumentaries,"filteredDocumentaries");
+console.log(pageData,"pageData");
 
   const popupCallback = (type) => {
     switch (type) {
@@ -60,21 +62,21 @@ console.log(filteredDocumentaries,"filteredDocumentaries");
 
 
   // CONSTANTS.VIDEOURL =pageData?.[currentSelectedItem]?.trailer;
-  console.log(filteredDocumentaries?.[currentSelectedItem]?.trailer,"players?.trailer")
+  console.log(pageData?.[currentSelectedItem]?.trailer,"players?.trailer")
 
   return (
     <Fragment>
-    {filteredDocumentaries?.[currentSelectedItem]?.trailer  &&  <Player videoUrl={filteredDocumentaries?.[currentSelectedItem]?.trailer} fromBanner={true}/>}
+    {pageData?.[currentSelectedItem]?.trailer  &&  <Player videoUrl={pageData?.[currentSelectedItem]?.trailer} fromBanner={true}/>}
     <div className="documentaries-leftLogo">
     <img src={logo} alt="" className="credoLOGO"/>
     </div>
       <FocusContext.Provider value={focusKey}>
         <div ref={ref} className={`documentaries-page`}>
         
-        <Banner listData={filteredDocumentaries?.[currentSelectedItem]}/>
-          {filteredDocumentaries && (
+        <Banner listData={pageData?.[currentSelectedItem]}/>
+          {pageData && (
             <ListContainer
-            listData={filteredDocumentaries}
+            listData={pageData}
             isFocused={true}
             setCurrentSelectedItem={setCurrentSelectedItem}
             />

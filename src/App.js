@@ -167,12 +167,12 @@ export default () => {
                 key="home"
               />
               <Route
-                path="/documentaries"
+                path="/Documentaries"
                 element={<ModuleMapperWithBack moduleName="Documentaries" />}
                 key="documentaries"
               /> 
               <Route
-                path="/movies"
+                path="/Movie"
                 element={<ModuleMapperWithBack moduleName="Movies" />}
                 key="movies"
               /> 

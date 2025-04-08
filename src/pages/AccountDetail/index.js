@@ -26,7 +26,7 @@ const AccountDetail = () => {
           localStorage.removeItem("credo_auth_data");
           localStorage.removeItem("isLogin");
           dispatch(setAuthInfo(null));
-          navigate('/auth')
+          navigate('/login')
           break;
         case "cancel":
         case "back":

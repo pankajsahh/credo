@@ -12,11 +12,14 @@ import Banner from "../../components/Banner";
 import HlsPlayer from "../hlsPlayer";
 import Player from "../Player/Player";
 import logo from "../../assets/image/credoHeading.png";
+import { useLocation } from "react-router-dom";
 
 
 const Movies = () => {
     console.log("Movies Page Loaded")
-  const { pageData, loading, error } = usePageData(`${CONSTANTS.BASE_URL}/v0/app/content`);
+    const location = useLocation();
+        console.log(location,"location")
+  const { pageData, loading, error } = usePageData(`${CONSTANTS.BASE_URL}/v0/app/content/category/${location?.state?.categoryId}`);
   const [exitPopup, setExitPopup] = useState(false);
   const [currentSelectedItem, setCurrentSelectedItem] = useState(0);
   const { ref, focusKey } = useFocusable({})

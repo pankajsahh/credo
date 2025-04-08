@@ -1,12 +1,14 @@
 import React, { Fragment, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import "./index.scss";
-
+import CONSTANTS from "../../utils/constant";
 import { setPagedata } from "../../modules/page/page.actions";
 import {
   setSelectedMenu,
   setLastActiveListItem,
   setMenuMode,
+  setMenuData,
+  showMenu,
 } from "../../modules/menu/menu.action";
 import homeIcon from "../../assets/credoAssets/home-icon.png";
 import Info from "../../assets/image/navIcons/search.svg";
@@ -30,13 +32,16 @@ import {
 import { useLocation, useNavigate } from "react-router-dom";
 import BrandLogo from "../../assets/image/navIcons/search.svg";
 import BrandLogoSmall from "../../assets/image/navIcons/search.svg";
+import { hideSplash } from "../../modules/splash/splash.actions";
+import { getlocaliseText } from "../../utils/localisation";
 
 // import { tveIcon } from "../../assets/image/navIcons/tve";
 
 function MenuItems({ menuClick, isFocused, item, itemIndex }) {
+  const dispatch = useDispatch();
   const { ref, focusSelf, focused } = useFocusable({
     onEnterPress: () => {
-      menuClick(item.type_id);
+      menuClick(item);
     },
   });
   const findIcons = (menuName) => {
@@ -63,7 +68,86 @@ function MenuItems({ menuClick, isFocused, item, itemIndex }) {
         return null;
     }
   };
+ const { token } = useSelector((state) => state.auth);
+     const categoryListApi = async()=>{
+      let arr = getlocaliseText("menu", [
+        {
+          id: 1,
+          name: "Home",
+          icon: "homeIcon",
+          type_id: "home",
+        },
+        // {
+        //   id: 2,
+        //   name: "Documentaries",
+        //   icon: "",
+        //   type_id: "documentaries",
+        // },
+        // {
+        //   id: 3,
+        //   name: "Movies",
+        //   icon: "",
+        //   type_id: "movies",
+        // },
+        {
+          id: 4,
+          name: "Account",
+          icon: "account",
+          type_id: "account",
+        },
+        {
+          id: 5,
+          name: "Search",
+          icon: "searchIcon",
+          type_id: "search",
+        },
+        
+        {
+          id: 6,
+          name: "Settings",
+          icon: "SettingIcon",
+          type_id: "settings",
+        },
+      ]);
+      console.log(token,"token")
+      if(token)
+      {
+        console.log(token,"token token")
+        const data = await fetch(`${CONSTANTS.BASE_URL}/v0/app/category`, {
+        method: 'GET',
+        headers: {
+          'Authorization': `${token}` 
+        }
+      });
+      const result = await data.json();
+      
+      result?.map((e)=>{
+        return {
+          id:e?._id,
+          name:e?.category_name,
+          icon: "",
+          type_id: e?.category_name,
+        }
+      }
+    )?.reverse()?.forEach(element => {
+      arr?.splice(1,0,element)
+    });
+      }
+      return arr
+    }
+  
+
+   const fetchData = async () => {
+      let arr = await categoryListApi();
+      console.log("spash")
+      dispatch(setMenuData({ menuData: arr }));
+      dispatch(showMenu({ showMenu: true }));
+      // setSelectedMenu({ selectedMenu: arr[0].type_id });
+      dispatch(hideSplash({ showSplash: false }));
+    };
+
   useEffect(() => {
+    fetchData();
     if (isFocused) {
       focusSelf();
     }
@@ -77,7 +161,7 @@ function MenuItems({ menuClick, isFocused, item, itemIndex }) {
         className={`menu-item ${focused ? "active" : ""}`}
         ref={ref}
         tabIndex={0}
-        onClick={() => menuClick(item.type_id)}
+        onClick={() => menuClick(item)}
       >
         <div className="LogoCover">
         {
@@ -199,17 +283,18 @@ function Menu() {
   const navigate = useNavigate();
   const location = useLocation();
   const clickHandler = (menu) => {
-    if (menu == "settings") {
+    if (menu.type_id == "settings") {
       setSettingsTab(true);
       return;
     }
-    if (location.pathname != `/${menu}`) {
-      dispatch(setSelectedMenu({ selectedMenu: menu }));
+    if (location.pathname != `/${menu?.type_id}`) {
+      dispatch(setSelectedMenu({ selectedMenu: menu?.type_id }));
       dispatch(setLastActiveListItem({ item: "" }));
       dispatch(setPagedata([]));
-      navigate(`/${menu}`, {
+      navigate(`/${menu?.type_id}`, {
         state: {
-          PageType: menu,
+          PageType: menu?.type_id,
+          categoryId:menu?.id
         },
       });
     }
