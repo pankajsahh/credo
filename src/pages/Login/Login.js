@@ -49,10 +49,8 @@ const Login = (props) => {
     }
   };
   const qrCodeWrapperRef = useRef();
-  const subscriptionUrl = "https://pankajsahh.netlify.app";
   useEffect(() => {
-    const qrcode = new window.QRCode(qrCodeWrapperRef.current);
-    qrcode.makeCode(`${subscriptionUrl}`);
+    
     document.addEventListener("keydown", onkeydownOnthisPage);
     return () => {
       document.removeEventListener("keydown", onkeydownOnthisPage);
