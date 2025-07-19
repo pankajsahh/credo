@@ -7,6 +7,7 @@ export const FocusableCircle = ({
   onClick,
   isFocused,
   focusKey,
+  selectedCircle = false,
 }) => {
   const { ref, focusSelf, focused } = useFocusable({
     focusable: focusable,
@@ -29,7 +30,7 @@ export const FocusableCircle = ({
 
   return (
     <div
-      className={focused ? " circle-focused" : " circle-secondary"}
+      className={ ` ${selectedCircle &&" circle-selected "} ${focused ? " circle-focused" : " circle-secondary"}` }
       onClick={onClick}
       ref={ref}
     ></div>

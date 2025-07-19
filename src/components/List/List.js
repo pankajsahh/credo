@@ -5,12 +5,7 @@ import {
   useFocusable,
 } from "@noriginmedia/norigin-spatial-navigation";
 import { oldESscrollTo } from "../../utils/util";
-import RecentListItem, {
-  FavLiveListItem,
-  FavMovieListItem,
-  FavSeriesListItem,
-} from "../ListItem/recentListItem";
-import BannerListItem from "../ListItem/ListItem";
+import RecentListItem from "../ListItem/recentListItem";
 
 const List = (props) => {
   const {

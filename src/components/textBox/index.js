@@ -65,7 +65,7 @@ export const TextBox = ({
 
   return (
     <div className="textBox-parent">
-    <div className="textBox-heading">{heading}</div>
+    {heading&&<div className="textBox-heading">{heading}</div>}
     <input
       className={
         focused

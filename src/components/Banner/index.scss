@@ -1,86 +1,104 @@
-.banner-parentDiv{
-    margin-left: 50px;
-    z-index: 1;
-    align-items: flex-start;
-    /* width: 1000px; */
+.banner-parentDiv {
+  margin-left: 50px;
+  z-index: 1;
+  align-items: flex-start;
+  /* width: 1000px; */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: absolute;
+  top: 100px;
+  .banner-heading {
+    width: 500px;
+    font-size: 45px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Limit to 2 lines */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-word;
+  }
+  .banner-description {
+    font-size: 16px;
+    width: 600px;
+    margin: 10px 0px;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-word;
+  }
+  .banner-rating {
+    margin-bottom: 10px;
+  }
+  .banner-buttons {
     display: flex;
-    flex-direction: column;
     justify-content: center;
-    position: absolute;
-    top: 100px;
-    .banner-heading{
-        width: 250px;
-        font-size: 50px;
-        display: -webkit-box;
-        -webkit-line-clamp: 2; /* Limit to 2 lines */
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        word-break: break-word;
+    align-items: center;
+    margin-top: 20px;
+    gap: 20px;
+  }
+  .trailerBtn {
+    width: 191px;
+    height: 56px;
+    border: none;
+
+    background: transparent;
+    font-style: normal;
+    // font-weight: 600;
+    font-size: 18px;
+    line-height: 16px;
+    color: #ffffff;
+    border-radius: 4px;
+    border-radius: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    &.focused {
+      // font-weight: 600;
+      font-size: 13px;
     }
-    .banner-description{
-        font-size: 16px;
-        width: 400px;
-        margin: 10px 0px;
-        display: -webkit-box;
-        -webkit-line-clamp: 4;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        word-break: break-word;
+  }
+  .watchNowBtn {
+    width: 191px;
+    height: 56px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    background: #eaa815;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 16px;
+    border-radius: 4px;
+    border: none;
+    border-radius: 30px;
+    /* Body/Body 3/Bold */
+    color: #ffff;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 15px;
+  }
+  .textButton-focused {
+    color: #eaa815;
+    border: none;
+    background: none;
+    outline: none;
+    font-size: 18px;
+    text-decoration: underline;
+  }
+  .textButton-secondary {
+    color: #ffff;
+    border: none;
+    background: none;
+    outline: none;
+    font-size: 18px;
+  }
+  .watchNowBtn {
+    .watchNowBtnPlayIcon {
+      width: 10px;
     }
-    .banner-rating{
-        margin-bottom: 10px;
-    }
-    .banner-buttons{
-        display: flex ;
-            justify-content: center;
-            align-items: center;
-            margin-top: 20px;
-            gap:20px;
-    }
-    .watchNowBtn {
-        width: 224px;
-        height: 40px;   
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 20px;
-        background: #EAA815;
-        font-style: normal;
-        font-weight: 600;
-        font-size: 10px;
-        line-height: 16px;
-        border-radius: 4px;
-        border: none;
-        border-radius: 30px;
-        /* Body/Body 3/Bold */
-        color: #FFFF;
-        font-family: SF Pro Display;
-        font-size: 12px;
-        font-weight: 700;
-        line-height: 15px;
-      }
-      .textButton-focused {
-        color: #EAA815;
-        border: none;     
-        background: none;
-        outline: none;  
-        font-size: 18px;
-        text-decoration: underline;
-      }
-      .textButton-secondary
-    {
-      color: #FFFF;
-      border: none;     
-      background: none;
-      outline: none; 
-      font-size: 18px;
-    }
-    .watchNowBtn{
-        .watchNowBtnPlayIcon{
-            width: 10px;
-        }
-    }
-    
+  }
 }

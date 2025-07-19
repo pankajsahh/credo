@@ -19,6 +19,8 @@ import Login from "./pages/Login";
 import AccountDetail from "./pages/AccountDetail";
 import Documentaries from "./pages/Documentaries";
 import Movies from "./pages/Movies";
+import Profile from "./pages/Profile";
+import usePageData from "./helpers/pageApi";
 
 export const noMenuRoute = [
   "/auth",
@@ -66,22 +68,14 @@ const ModuleMapper = ({ moduleName }) => {
       return <Movies/>
     case "Splash":
       return <Splash />;
-    case "SeriesDetailPage":
-      return <SeriesDetailPage />;
     case "Player":
       return <Player />;
-    case "LivePlayer":
-      return <LivePlayer />;
-    case "MoviePage":
-      return <MoviePage />;
-    case "SeriesPage":
-      return <SeriesPage />;
     case "Favorites":
       return <Favorites />;
     case "Login":
         return <Login />;
-    case "Account":
-          return <AccountDetail />;
+    case "Profile":
+          return <Profile />;
     default:
       return null;
   }
@@ -92,7 +86,6 @@ const ModuleMapperWithBack = withBackFunctionality(ModuleMapper);
 export default () => {
   const menu = useSelector((state) => state.menu);
   const splash = useSelector((state) => state.splash);
-
   return (
     <HashRouter>
       {splash.showSplash ? (
@@ -101,56 +94,22 @@ export default () => {
         <>
           {menu?.showMenu && <Menu />}
           <Routes>
-            {/* <Route
-              path="/seriesDetails"
-              element={<ModuleMapperWithBack moduleName="SeriesDetailPage" />}
-              key="series"
-            />
+           
             <Route
-              path="/movieDetails"
-              element={<ModuleMapperWithBack moduleName="MovieDetailsPage" />}
-              key="movie"
-            />
+              path="/settings"
+              element={<ModuleMapperWithBack moduleName="Profile" />}
+              key="Profile"
+            /> 
               <Route
-                path="/home"
-                element={<ModuleMapperWithBack moduleName="Home" />}
-                key="home"
-              />
-            <Route
-              path="/live"
-              element={<ModuleMapperWithBack moduleName="LivePlayer" />}
-              key="live"
-            />
-            <Route
-              path="/movies"
-              element={<ModuleMapperWithBack moduleName="MoviePage" />}
-              key="movies"
-            />
-            <Route
-              path="/series"
-              element={<ModuleMapperWithBack moduleName="SeriesPage" />}
-              key="movies"
-            />
-            <Route
-              path="/favorites"
-              element={<ModuleMapperWithBack moduleName="Favorites" />}
-              key="favorites"
-            />
-            <Route
-              path="/player"
-              element={<ModuleMapperWithBack moduleName="Player" />}
-              key="player"
-            />
-            <Route
               path="/search"
               element={<ModuleMapperWithBack moduleName="Search" />}
               key="search"
             />
-            <Route
-              path="/auth"
-              element={<ModuleMapperWithBack moduleName="Auth" />}
-              key="auth"
-            /> */}
+             <Route
+              path="/videoDetails"
+              element={<ModuleMapperWithBack moduleName="MovieDetailsPage" />}
+              key="movie"
+            />
             <Route
               path="/player"
               element={<ModuleMapperWithBack moduleName="Player" />}

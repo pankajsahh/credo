@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { FocusableButton } from "../button";
 import "./index.scss";
 import {
@@ -44,20 +44,51 @@ const Engkeys = [
   "0",
 ];
 const Arbkeys = [
-  "ا", "ب", "ت", "ث", "ج", "ح",
-  "خ", "د", "ذ", "ر", "ز", "س",
-  "ش", "ص", "ض", "ط", "ظ", "ع",
-  "غ", "ف", "ق", "ك", "ل", "م",
-  "ن", "ه", "و", "ي", "1", "2",
-  "3", "4", "5", "6", "7", "8",
-  "9", "0"
+  "ا",
+  "ب",
+  "ت",
+  "ث",
+  "ج",
+  "ح",
+  "خ",
+  "د",
+  "ذ",
+  "ر",
+  "ز",
+  "س",
+  "ش",
+  "ص",
+  "ض",
+  "ط",
+  "ظ",
+  "ع",
+  "غ",
+  "ف",
+  "ق",
+  "ك",
+  "ل",
+  "م",
+  "ن",
+  "ه",
+  "و",
+  "ي",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "0",
 ];
 let keyBoardType = "Eng";
-const Keyboard = ({ onKeyPress, focusablekey }) => {
-  const { ref, focusKey } = useFocusable({
+const Keyboard = ({ onKeyPress, isFocused, focusablekey }) => {
+  const { ref, focusKey,focusSelf } = useFocusable({
     focusKey: focusablekey,
   });
-  let commonKeys = ["SPACE", "BACKSPACE", "SWITCH"];
+  let commonKeys = ["SPACE", "BACKSPACE"];
   const [keys, setKeys] = useState(Engkeys);
   const handleKeyPress = (key) => {
     if (key === "SWITCH") {
@@ -72,7 +103,11 @@ const Keyboard = ({ onKeyPress, focusablekey }) => {
       onKeyPress(key);
     }
   };
-console.log(keyBoardType,"kv");
+  useEffect(() => {
+    if (isFocused) {
+      focusSelf();
+    }
+  }, [focusSelf]);
   return (
     <FocusContext.Provider value={focusKey}>
       <div ref={ref} className="keyboard">

@@ -33,7 +33,7 @@ const ListContainer = (props) => {
     <FocusContext.Provider value={focusKey}>
       <div ref={ref} className="list-container">
                 <List
-                  trayName={getlocaliseText('recentlyViewedTrayText',"More Movies")}
+                  trayName={getlocaliseText('movie',"More Movies")}
                   trayClassName={""}
                   listData={allValues}
                   focusHandler={onRowFocus}

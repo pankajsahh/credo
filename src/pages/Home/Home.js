@@ -6,19 +6,23 @@ import Popup from "../../components/Popup";
 import { exit } from "../../utils/generic";
 import Loader from "../../components/Loader";
 import usePageData from "../../helpers/pageApi";
-import { FocusContext, useFocusable } from "@noriginmedia/norigin-spatial-navigation";
+import {
+  FocusContext,
+  useFocusable,
+} from "@noriginmedia/norigin-spatial-navigation";
 import ListContainer from "../../components/ListContainer/ListContainer";
 import Banner from "../../components/Banner";
 import HlsPlayer from "../hlsPlayer";
 import Player from "../Player/Player";
 import logo from "../../assets/image/credoHeading.png";
 
-
 const Home = () => {
-  const { pageData, loading, error } = usePageData(`${CONSTANTS.BASE_URL}/v0/app/content/home`);
+  const { pageData, loading, error } = usePageData(
+    `${CONSTANTS.BASE_URL}/v0/app/content/home`
+  );
   const [exitPopup, setExitPopup] = useState(false);
   const [currentSelectedItem, setCurrentSelectedItem] = useState(0);
-  const { ref, focusKey } = useFocusable({})
+  const { ref, focusKey } = useFocusable({});
   const listItemRef = useRef();
 
   const popupCallback = (type) => {
@@ -38,56 +42,59 @@ const Home = () => {
     if (event.keyCode === KEY.BACK) {
       setExitPopup(true);
     }
-  }
+  };
 
   useEffect(() => {
-    document.addEventListener("keydown",  onBackBtn);
-    
+    document.addEventListener("keydown", onBackBtn);
+
     return () => {
       document.removeEventListener("keydown", onBackBtn);
-    }
+    };
   }, []);
 
-  
-
-
-  // CONSTANTS.VIDEOURL =pageData?.[currentSelectedItem]?.trailer;
-  console.log(pageData?.[currentSelectedItem]?.trailer,"players?.trailer")
+  console.log(pageData?.[currentSelectedItem]?.trailer, "players?.trailer");
 
   return (
     <Fragment>
-    {pageData?.[currentSelectedItem]?.trailer  &&  <Player videoUrl={pageData?.[currentSelectedItem]?.trailer} fromBanner={true}/>}
-    <div className="home-leftLogo">
-    <img src={logo} alt="" className="credoLOGO"/>
-    </div>
+      {pageData?.[currentSelectedItem]?.trailer && (
+        <Player
+          videoUrl={pageData?.[currentSelectedItem]?.trailer}
+          fromBanner={true}
+        />
+      )}
+      <div className="home-leftLogo">
+        <img src={logo} alt="" className="credoLOGO" />
+      </div>
       <FocusContext.Provider value={focusKey}>
         <div ref={ref} className={`home-page`}>
-        
-        <Banner listData={pageData?.[currentSelectedItem]}/>
+          <Banner listData={pageData?.[currentSelectedItem]} />
           {pageData && (
             <ListContainer
-            listData={pageData}
-            isFocused={true}
-            setCurrentSelectedItem={setCurrentSelectedItem}
+              listData={pageData}
+              isFocused={true}
+              setCurrentSelectedItem={setCurrentSelectedItem}
             />
           )}
-          {error != null && <div className="home-page">
-            <div className={`list-section`}>
-              <div
-                className="error-message"
-                ref={listItemRef}
-                data-col={0}
-                id="no-data"
-                onKeyDown={(e) => keydownHandler(e, null, 0, 0)}
-              >
-                {" "}
-                No data found
+          {error != null && (
+            <div className="home-page">
+              <div className={`list-section`}>
+                <div
+                  className="error-message"
+                  ref={listItemRef}
+                  data-col={0}
+                  id="no-data"
+                  onKeyDown={(e) => keydownHandler(e, null, 0, 0)}
+                >
+                  {" "}
+                  No data found
+                </div>
               </div>
             </div>
-          </div>}
+          )}
           {loading && <Loader />}
         </div>
-      </FocusContext.Provider> *
+      </FocusContext.Provider>{" "}
+      *
       {exitPopup ? (
         <Popup
           message={CONSTANTS.MESSAGE.EXIT_MESSAGE}
@@ -99,6 +106,5 @@ const Home = () => {
     </Fragment>
   );
 };
-
 
 export default memo(Home);

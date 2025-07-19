@@ -276,25 +276,26 @@ export function toFormatedDate(t) {
 document.addEventListener("mousewheel", mouseWheelCallback);
 function generateUUID() {
   // Fallback UUID generator for older browsers
-  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
-      const r = Math.random() * 16 | 0;
-      const v = c === 'x' ? r : (r & 0x3 | 0x8);
-      return v.toString(16);
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+    const r = (Math.random() * 16) | 0;
+    const v = c === "x" ? r : (r & 0x3) | 0x8;
+    return v.toString(16);
   });
 }
 export const uuid = () => {
-    let deviceId = localStorage.getItem('credo_device_id');
-    if (!deviceId) {
-        // Generate a UUID (Version 4)
-        deviceId = generateUUID(); // Modern browsers support this
-        localStorage.setItem('credo_device_id', deviceId);
-    }
-    return deviceId;
+  let deviceId = localStorage.getItem("credo_device_id");
+  if (!deviceId) {
+    // Generate a UUID (Version 4)
+    deviceId = generateUUID(); // Modern browsers support this
+    localStorage.setItem("credo_device_id", deviceId);
+  }
+  return deviceId;
 };
 let languageCache = (() => {
   let cachedLanguage = null;
   let cachedParentalLock = null;
   let cachedParentalLockNum = null;
+  let genricOBJ = null;
 
   return {
     setLanguage: (language) => {
@@ -317,7 +318,7 @@ let languageCache = (() => {
       if (!cachedParentalLock && gotTheLSData) {
         cachedParentalLock = gotTheLSData; // default to 'off' if not set
       }
-      return cachedParentalLock || 'false';
+      return cachedParentalLock || "false";
     },
     setParentalLockNumber: (lock) => {
       localStorage.setItem("credo_parental_key", lock);

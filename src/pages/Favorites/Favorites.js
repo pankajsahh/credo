@@ -39,7 +39,7 @@ console.log(liveData,movieData,seriesData);
             {movieData?.data && (
               <List
                 trayClassName="movies-list"
-                trayName={getlocaliseText("FavMovieTrayName","Movies")}
+                trayName={getlocaliseText("movie","Movies")}
                 listData={movieData.data}
                 focusHandler={onRowFocus}
                 isFocused={true}

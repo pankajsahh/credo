@@ -1,16 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
-import { connect, useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import VideoPlayer from "../../helpers/VideoPlayer";
 import Loader from "../../components/Loader";
 import Popup from "../../components/Popup";
-import Subtitle from "../../components/Subtitle";
-import { setFocus } from "@noriginmedia/norigin-spatial-navigation";
 import { getlocaliseText } from "../../utils/localisation";
 let currentTime = 0;
 const Player = (props) => {
   const navigate = useNavigate();
-  // const menu = useSelector((state) => state.menu);
   const [isLoader, setIsLoader] = useState(false);
   const [networkMessage, setNetworkMessage] = useState(
     "Please check internet connection."
@@ -22,11 +18,9 @@ const Player = (props) => {
   const cleanupPlayer = () => {
     try {
       if (player.current) {
-        // First set the reference to null to prevent further operations
         const currentPlayer = player.current;
         player.current = null;
         currentTime = 0;
-        // Then attempt cleanup
         currentPlayer.destroy();
       }
     } catch (error) {

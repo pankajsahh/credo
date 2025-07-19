@@ -11,11 +11,11 @@ import axios from "axios";
 import CONSTANTS from "../../utils/constant";
 import { noMenuRoute } from "../../App";
 import { showMenu } from "../../modules/menu/menu.action";
-import ResultsList from "./CatItemList/ResultsList";
 import { getlocaliseText } from "../../utils/localisation";
-import useAllCategories from "./AllCatList";
+import ResultsList from "./CatItemList/ResultsList";
 import { getLanguage } from "../../utils/util";
 let searchTimeout = null;
+let url = "";
 const Search = (props) => {
   const { token } = useSelector((state) => state.auth);
   let [searchTitle, setSearchTitle] = useState("");
@@ -48,10 +48,8 @@ const Search = (props) => {
       clearTimeout(searchTimeout);
     }
     searchTimeout = setTimeout(async () => {
-      const movieResults =await FindMovieResults(sTag, sDesc, sTitle);
-      const seriesResults =await FindSeriesResults(sTag, sDesc, sTitle);
-      const liveResults = await FindLiveResults(sTag, sDesc, sTitle);
-      setSearchResults([...movieResults, ...seriesResults,...liveResults]);
+      const movieResults = await FindMovieResults(sTag, sDesc, sTitle);
+      setSearchResults(movieResults);
       setLoader(false);
     }, 1000);
   };
@@ -61,7 +59,7 @@ const Search = (props) => {
     if (key === "SPACE") {
       finalKey = " ";
     } else if (key === "BACKSPACE") {
-      setSearchTitle((title) => title.slice(0, -1));
+      setSearchTitle((title) => title?.slice(0, -1));
       return;
     }
     setSearchTitle((title) => {
@@ -83,150 +81,15 @@ const Search = (props) => {
 
   const FindMovieResults = async (sTag, sDesc, sTitle) => {
     try {
-      let promises = [];
-      if (sTitle?.length >= 3) {
-        promises.push(
-          axios.get(`${CONSTANTS.BASE_URL}/movie/search/title/${sTitle}`, {
-            headers: { Authorization: `Bearer ${token}` , 'Accept-Language': getLanguage(),},
-            
-          })
-        );
-      }
-      if (sTag?.length >= 3) {
-        promises.push(
-          axios.get(`${CONSTANTS.BASE_URL}/movie/search/tag/${sTag}`, {
-            headers: { Authorization: `Bearer ${token}`, 'Accept-Language': getLanguage(), },
-          })
-        );
-      }
-      if (sDesc?.length >= 3) {
-        promises.push(
-          axios.get(`${CONSTANTS.BASE_URL}/movie/search/description/${sDesc}`, {
-            headers: { Authorization: `Bearer ${token}`, 'Accept-Language': getLanguage(), },
-          })
-        );
-      }
-
-      const [titleResponse, tagResponse, descriptionResponse] =
-        await Promise.allSettled(promises);
-
-      const titleResults =
-        titleResponse?.status === "fulfilled" ? titleResponse.value.data : [];
-      const tagResults =
-        tagResponse?.status === "fulfilled" ? tagResponse.value.data : [];
-      const descriptionResults =
-        descriptionResponse?.status === "fulfilled"
-          ? descriptionResponse.value.data
-          : [];
-
-      const combinedResults = [
-        ...titleResults,
-        ...tagResults,
-        ...descriptionResults,
-      ];
-      return combinedResults.map((item) => ({ ...item, itemType: "movie" }));
-    } catch (error) {
-      console.error(error);
-      return [];
-    }
-  };
-  const FindLiveResults = async (sTag, sDesc, sTitle) => {
-    try {
-      let promises = [];
-      if (sTitle?.length >= 3) {
-        promises.push(
-          axios.get(`${CONSTANTS.BASE_URL}/list/search?search=${sTitle}`, {
-            headers: { Authorization: `Bearer ${token}` , 'Accept-Language': getLanguage(),},
-            
-          })
-        );
-      }
-      // if (sTag?.length >= 3) {
-      //   promises.push(
-      //     axios.get(`${CONSTANTS.BASE_URL}/list/search?search=${sTag}`, {
-      //       headers: { Authorization: `Bearer ${token}`, 'Accept-Language': getLanguage(), },
-      //     })
-      //   );
-      // }
-      // if (sDesc?.length >= 3) {
-      //   promises.push(
-      //     axios.get(`${CONSTANTS.BASE_URL}/list/search?search=${sDesc}`, {
-      //       headers: { Authorization: `Bearer ${token}`, 'Accept-Language': getLanguage(), },
-      //     })
-      //   );
-      // }
-
-      const [titleResponse] =
-        await Promise.allSettled(promises);
-
-      const titleResults =
-        titleResponse?.status === "fulfilled" ? titleResponse.value.data.data : [];
-        console.log(titleResults,"titleres");
-      // const tagResults =
-      //   tagResponse?.status === "fulfilled" ? tagResponse.value.data : [];
-      // const descriptionResults =
-      //   descriptionResponse?.status === "fulfilled"
-      //     ? descriptionResponse.value.data
-      //     : [];
-
-      const combinedResults = [
-        ...titleResults,
-        // ...tagResults,
-        // ...descriptionResults,
-      ];
-      return combinedResults.map((item) => ({ ...item, itemType: 'live' }));
-    } catch (error) {
-      console.error(error);
-      return [];
-    }
-  };
-
-  const FindSeriesResults = async (sTag, sDesc, stitle) => {
-    try {
-      let promises = [];
-      if (stitle?.length >= 3) {
-        promises.push(
-          axios.get(`${CONSTANTS.BASE_URL}/series/search/title/${stitle}`, {
-            headers: { Authorization: `Bearer ${token}`, 'Accept-Language': getLanguage(), },
-          })
-        );
-      }
-      if (sTag?.length >= 3) {
-        promises.push(
-          axios.get(`${CONSTANTS.BASE_URL}/series/search/tag/${sTag}`, {
-            headers: { Authorization: `Bearer ${token}`, 'Accept-Language': getLanguage(), },
-          })
-        );
-      }
-      if (sDesc?.length >= 3) {
-        promises.push(
-          axios.get(
-            `${CONSTANTS.BASE_URL}/series/search/description/${sDesc}`,
-            {
-              headers: { Authorization: `Bearer ${token}`, 'Accept-Language': getLanguage(), },
-            }
-          )
-        );
-      }
-
-      const [titleResponse, tagResponse, descriptionResponse] =
-        await Promise.allSettled(promises);
-
-      const titleResults =
-        titleResponse?.status === "fulfilled" ? titleResponse.value.data : [];
-      const tagResults =
-        tagResponse?.status === "fulfilled" ? tagResponse.value.data : [];
-      const descriptionResults =
-        descriptionResponse?.status === "fulfilled"
-          ? descriptionResponse.value.data
-          : [];
-
-      const combinedResults = [
-        ...titleResults,
-        ...tagResults,
-        ...descriptionResults,
-      ];
-      return combinedResults.map((item) => ({ ...item, itemType: "series" }));
+      const encodedQuery = encodeURIComponent(sTitle);
+      url = `${
+        CONSTANTS.BASE_URL
+      }/v0/app/search?query=${encodedQuery}&language=${getLanguage()}&platform=tv`;
+      const response = axios.get(url, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      console.log(response, "response");
+      return response;
     } catch (error) {
       console.error(error);
       return [];
@@ -246,82 +109,54 @@ const Search = (props) => {
     } else {
       dispatch(showMenu({ showMenu: true }));
     }
+    return () => {
+      url = "";
+    };
   }, []);
-  let Allcatagories = useAllCategories();
+  console.log(searchResults, "searchResults");
   return (
     <div className="search-page">
       <div className="PageTitle">
-        {getlocaliseText("SearchPageTitle", "Search")}
+        <div className={`search-section `}>
+          <div className="SearchByTitleContainer">
+            <TextBox
+              focusKey={"SearchByTitle"}
+              className="SearchByTitle"
+              placeholder={getlocaliseText(
+                "SearchPageBytitelText",
+                "Search by Title"
+              )}
+              isFocused={false}
+              value={searchTitle}
+              onClick={() => {
+                focustOnOneInputClearALL("searchTitle");
+              }}
+              onChange={setSearchTitle}
+              isSearchPage={true}
+              type="text"
+            />
+            <img className="searchIcon" src={searchIcon} alt="searchIcon" />
+          </div>
+        </div>
       </div>
       <div className="MainSerch">
+        <div className="keyBoardContainer">
+          <Keyboard
+            isFocused={true}
+            focusablekey="KEYBOARD"
+            onKeyPress={onKeyBoardKeyPress}
+          />
+        </div>
         <div className="SerchContainer">
-          <div className={`search-section `}>
-            <div className="SearchByTitleContainer">
-              <TextBox
-                focusKey={"SearchByTitle"}
-                className="SearchByTitle"
-                placeholder={getlocaliseText(
-                  "SearchPageBytitelText",
-                  "Search by Title"
-                )}
-                isFocused={true}
-                value={searchTitle}
-                onClick={() => {
-                  focustOnOneInputClearALL("searchTitle");
-                }}
-                onChange={setSearchTitle}
-                isSearchPage={true}
-                type="text"
-              />
-              <img className="searchIcon" src={searchIcon} alt="searchIcon" />
-            </div>
-
-            <div className="SearchByDescriptionContainer">
-              <TextBox
-                focusKey={"SearchByDescription"}
-                className="SearchByDescription"
-                placeholder={getlocaliseText(
-                  "SearchPageByDescText",
-                  "Search by Description"
-                )}
-                isFocused={false}
-                value={searchDescription}
-                isSearchPage={true}
-                onClick={() => {
-                  focustOnOneInputClearALL("searchDescription");
-                }}
-                onChange={setSearchDescription}
-                type="text"
-              />
-              <img className="searchIcon" src={searchIcon} alt="searchIcon" />
-            </div>
-
-            <div className="SearchByTagContainer">
-              <DropDown
-                focusKey={"SearchByTag"}
-                className="SearchByTag"
-                placeholder={getlocaliseText("SearchPageByTagText", "Tags")}
-                setSelectedTag={onTagChange}
-                isFocused={false}
-                Allcatagories={Allcatagories}
-              />
-              <img className="dropIcon" src={dropDown} alt="searchIcon" />
-            </div>
-          </div>
-
           <div className="Results">
             {searchResults.length > 0 && (
               <ResultsList
+                isFocused={true} // Adjust logic as needed
                 searchResults={searchResults}
-                isFocused={false}
-                pageType={"movie"}
               />
             )}
             {loader ? <Loader /> : null}
           </div>
-        </div>
-        <div className="keyBoardContainer">
-          <Keyboard focusablekey="KEYBOARD" onKeyPress={onKeyBoardKeyPress} />
         </div>
       </div>
     </div>

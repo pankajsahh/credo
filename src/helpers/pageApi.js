@@ -23,19 +23,22 @@ const usePageData = (url) => {
       const response = await axios.get(url, {
         headers: {
           Authorization: `${Atuhtoken}`,
-          'Accept-Language': getLanguage(), // Add the language code here
+          "Accept-Language": getLanguage(), // Add the language code here
         },
       });
       setData(response.data);
     } catch (err) {
-      if (err?.response?.status === 401) {
-        // Token has expired, attempt to refresh
-        console.log("Token expired, refreshing...");
-        // await refreshTokenAndRetry();
-      } else {
-        setError(err);
-        console.error("Error fetching home data:", err);
-      }
+      // Token has expired, attempt to refresh
+      console.log("Token expired, refreshing...");
+      // await refreshTokenAndRetry();
+      localStorage.removeItem("credo_login_data");
+      localStorage.removeItem("isLogin");
+      dispatch(setAuthInfo(null));
+      navigate("/login");
+      setError(err);
+      console.error("Error fetching home data:", err);
+
+      return;
     } finally {
       setLoading(false);
     }
@@ -60,10 +63,7 @@ const usePageData = (url) => {
         ...JSON.parse(localStorage.getItem("credologin_data")),
         token: newToken,
       };
-      localStorage.setItem(
-        "credologin_data",
-        JSON.stringify(UpdateAuthData)
-      );
+      localStorage.setItem("credologin_data", JSON.stringify(UpdateAuthData));
       requested_refresh_token = true;
       fetchData(newToken);
     } catch (err) {
@@ -74,7 +74,7 @@ const usePageData = (url) => {
   useEffect(() => {
     if (noMenuRoute.includes(location.pathname)) {
       dispatch(showMenu({ showMenu: false }));
-    }else{
+    } else {
       dispatch(showMenu({ showMenu: true }));
     }
     fetchData(token);
