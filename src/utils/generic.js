@@ -1,5 +1,9 @@
-export const exit = () => {
-  window.close();
+export const exit = (device) => {
+  if(device === 'samsung') {
+  tizen.application.getCurrentApplication().exit();
+  } else if(device === 'lg') {
+    window.close();
+  }
 };
 
 export const getNetworkStatus = () => {

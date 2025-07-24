@@ -1,12 +1,37 @@
 @use "../../scss/functions.scss";
 @use "../../scss/variables.scss";
 .my-account-page {
-  font-size: functions.get-vw(16px);
-  padding-top: functions.get-vw(150px);
+  
+.CodeSubmit {
+    width: 200px;
+    height: 42px;
+    color: white;
+    padding: 0 30px;
+    background: #eaa815;
+    font-style: normal;
+    line-height: 16px;
+    border-radius: 4px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 30px;
+    /* Body/Body 3/Bold */
+    color: black;
+    font-family: SF Pro Display;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0%;
+
+  }
+  font-size: 0.8333333333vw;
   box-sizing: border-box;
   position: relative;
   left: 0;
   top: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  width: 1280px;
   .title {
     font-size: functions.get-vw(30px);
     font-family: Poppins-Bold;
@@ -49,7 +74,7 @@
     font-weight: 400;
     line-height: functions.get-vw(39px);
     color: variables.$white-color1;
-    width: 85%;
+    // width: 85%;
   }
   .subscription-btn {
     font-size: functions.get-vw(26px);
@@ -60,7 +85,8 @@
     align-items: center;
     color: variables.$white-color1;
     width: functions.get-vw(286px);
-    padding: functions.get-vw(15px) functions.get-vw(30px) functions.get-vw(15px) functions.get-vw(30px);
+    padding: functions.get-vw(15px) functions.get-vw(30px)
+      functions.get-vw(15px) functions.get-vw(30px);
     filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));
     text-transform: capitalize;
     border: 2px solid transparent;
@@ -83,7 +109,8 @@
   border-top: functions.get-vw(2px) solid variables.$white-color;
   height: auto;
   width: 80%;
-  padding: functions.get-vw(5px) functions.get-vw(10px) functions.get-vw(20px) functions.get-vw(5px);
+  padding: functions.get-vw(5px) functions.get-vw(10px) functions.get-vw(20px)
+    functions.get-vw(5px);
   position: relative;
   font-size: functions.get-vw(30px);
   font-family: "Poppins-Regular";

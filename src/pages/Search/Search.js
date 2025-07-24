@@ -84,12 +84,14 @@ const Search = (props) => {
       const encodedQuery = encodeURIComponent(sTitle);
       url = `${
         CONSTANTS.BASE_URL
-      }/v0/app/search?query=${encodedQuery}&language=${getLanguage()}&platform=tv`;
-      const response = axios.get(url, {
-        headers: { Authorization: `Bearer ${token}` },
+      }/v0/app/search?query=${encodedQuery}&language=${getLanguage()}&platform=${
+        CONSTANTS.device
+      }`;
+      const response = await axios.get(url, {
+        headers: { Authorization: `${token}` },
       });
       console.log(response, "response");
-      return response;
+      return response.data;
     } catch (error) {
       console.error(error);
       return [];

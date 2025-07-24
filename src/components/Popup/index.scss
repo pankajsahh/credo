@@ -13,7 +13,6 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  font-family: Poppins-Regular;
   .wrapper {
     min-width: 358px;
     height: max-content;
@@ -35,7 +34,6 @@
         margin-right: 5px;
         background: #ffffff33;
         border-radius: 8px;
-        font-family: Inter;
         font-size: 32px;
         font-weight: 500;
         line-height: 24px;
@@ -78,7 +76,6 @@
       text-align: center;
       text-underline-position: from-font;
       text-decoration-skip-ink: none;
-      font-family: Poppins-SemiBold;
       color: #ffffff;
     }
     .btnWrap {
@@ -91,7 +88,6 @@
       .btn {
         padding: functions.get-vw(10px) functions.get-vw(36px)
           functions.get-vw(10px) functions.get-vw(36px);
-        font-family: Poppins-Regular;
         font-style: normal;
         font-weight: 600;
         font-size: functions.get-vw(26.8801px);
@@ -122,7 +118,6 @@
       li {
         padding: functions.get-vw(10px) functions.get-vw(36px)
           functions.get-vw(10px) functions.get-vw(36px);
-        font-family: Poppins-Regular;
         font-style: normal;
         font-weight: 600;
         font-size: functions.get-vw(26.8801px);

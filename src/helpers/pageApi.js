@@ -9,6 +9,7 @@ import { showMenu } from "../modules/menu/menu.action";
 import { getLanguage } from "../utils/util";
 let requested_refresh_token = false;
 const usePageData = (url) => {
+ 
   const [pageData, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -18,7 +19,11 @@ const usePageData = (url) => {
   const dispatch = useDispatch();
   // if token is expired then run refresh token api if refresh token api is success then set token in local storage and in redux store
   // else logout user and redirect to login page
+  
   const fetchData = async (Atuhtoken) => {
+     if(url.includes("undefined")) return;
+    let apiUrl = new URL(url, window.location.origin);
+    apiUrl.searchParams.set("platfrom", CONSTANTS.device);
     try {
       const response = await axios.get(url, {
         headers: {
@@ -31,46 +36,21 @@ const usePageData = (url) => {
       // Token has expired, attempt to refresh
       console.log("Token expired, refreshing...");
       // await refreshTokenAndRetry();
-      localStorage.removeItem("credo_login_data");
-      localStorage.removeItem("isLogin");
-      dispatch(setAuthInfo(null));
-      navigate("/login");
-      setError(err);
-      console.error("Error fetching home data:", err);
+      // if (!url.includes("app/video")) {
+      //   localStorage.removeItem("credo_login_data");
+      //   localStorage.removeItem("isLogin");
+      //   dispatch(setAuthInfo(null));
+      //   navigate("/login");
+      //   setError(err);
+      //   console.error("Error fetching home data:", err);
+      // }
 
       return;
     } finally {
       setLoading(false);
     }
   };
-  const refreshTokenAndRetry = async () => {
-    if (requested_refresh_token) {
-      localStorage.removeItem("credo_login_data");
-      localStorage.removeItem("isLogin");
-      dispatch(setAuthInfo(null));
-      navigate("/login");
-      return;
-    }
-    try {
-      const refreshResponse = await axios.post(
-        `${CONSTANTS.BASE_URL}/refresh_token`,
-        { refresh_token: refresh_token }
-      );
-      const newToken = refreshResponse.data.message;
-      console.log("New token:", refreshResponse);
-      dispatch(setToken({ token: newToken }));
-      let UpdateAuthData = {
-        ...JSON.parse(localStorage.getItem("credologin_data")),
-        token: newToken,
-      };
-      localStorage.setItem("credologin_data", JSON.stringify(UpdateAuthData));
-      requested_refresh_token = true;
-      fetchData(newToken);
-    } catch (err) {
-      console.error("Error refreshing token:", err);
-      return logoutAndRedirect();
-    }
-  };
+ 
   useEffect(() => {
     if (noMenuRoute.includes(location.pathname)) {
       dispatch(showMenu({ showMenu: false }));

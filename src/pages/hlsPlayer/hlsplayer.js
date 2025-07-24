@@ -68,7 +68,6 @@ const Player = (props) => {
       dummy.current.focus();
     }
     return () => {
-
       dispatch(showMenu({ showMenu: false }));
       destroyPlayer();
       window.removeEventListener("online", online);
@@ -76,12 +75,17 @@ const Player = (props) => {
     };
   }, []);
 
-
   const initialisePlayer = async () => {
     destroyPlayer();
-    let url = "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" //location.state?.playerData?.video;
+    let url = "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"; //location.state?.playerData?.video;
     if (playerType == "trailer") {
-      url = location.state?.playerData?.trailer || location.state?.playerData?.trailer_mp4;
+      url =
+        location.state?.playerData?.trailer ||
+        location.state?.playerData?.trailer_mp4;
+    } else if (playerType == "movie") {
+      url =
+        location.state?.playerData?.content_url ||
+        location.state?.playerData?.content_url_mp4;
     }
     player.current = new VideoPlayer({
       url,
@@ -217,7 +221,7 @@ const Player = (props) => {
 
   const loadAndDisplaySubtitles = (counterVariable) => {
     const subtitles = location.state?.playerData?.subtitle;
-    if(subtitles.length<=0) return
+    if (subtitles.length <= 0) return;
     console.log(subtitles, "sstt");
     if (counterVariable >= subtitles.length) {
       enableCC(subtitles[0].label);
@@ -333,7 +337,7 @@ const Player = (props) => {
 
   const updateSeekbar = (current, duration) => {
     let percentage = (current / duration) * 100;
-  
+
     if (document.querySelector(".seekbar-progress")) {
       document.querySelector(".seekbar-progress").style.width =
         percentage + "%";
@@ -735,9 +739,8 @@ const Player = (props) => {
             onClick={progressClickHandler}
           >
             <div className="seekbar-progress" />
-           
           </div>
-      
+
           <div className="time">
             <div className="current-time">00:00:00</div>
             <span className="saperator">/</span>
@@ -774,7 +777,10 @@ const Player = (props) => {
       {showCCselector ? (
         <DataPopup
           style={{ justifyContent: "center" }}
-          popupData={["OFF", ...location.state?.playerData?.subtitle?.map(item=>item.label)]}
+          popupData={[
+            "OFF",
+            ...location.state?.playerData?.subtitle?.map((item) => item.label),
+          ]}
           popupCallback={(e, option) => {
             if ("OFF" == option.value) {
               enableCC("");

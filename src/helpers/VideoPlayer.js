@@ -28,7 +28,7 @@ class VideoPlayer {
   }
 
   init() {
-    const { url } = this.options;
+    const { url,banner } = this.options;
     this.video = document.createElement("video");
     this.video.setAttribute("id", "video-player");
     this.video.setAttribute("class", "video-player");
@@ -41,6 +41,7 @@ class VideoPlayer {
     this.video.autoplay = true;
     this.video.preload = "auto";
     this.video.crossOrigin = "anonymous";
+    this.video.poster = banner || "";
     this.videoPlayerWrapper = document.getElementById("player-wrapper");
     this.videoPlayerWrapper.appendChild(this.video);
     const playerOptions = {

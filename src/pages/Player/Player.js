@@ -40,14 +40,14 @@ const Player = (props) => {
   const setupPlayer = () => {
     cleanupPlayer();
     try {
-      player.current = new VideoPlayer({
-        url: props?.videoUrl,
-        banner: "",
-        title:  "",
-        playerCallback: playerCallback,
-        currentTime: currentTime,
-      });
-      player.current.init();
+      // player.current = new VideoPlayer({
+      //   url: props?.videoUrl,
+      //   banner: "",
+      //   title:  "",
+      //   playerCallback: playerCallback,
+      //   currentTime: currentTime,
+      // });
+      // player.current.init();
     } catch (error) {
       console.error("Player initialization error:", error);
       setIsLoader(false);
@@ -148,6 +148,15 @@ const Player = (props) => {
 
   return (
     <div className="player-container" id="player-container">
+       <div className="poster-wrapper">
+        <img
+          width={"1280"}
+          height={"720"}
+          src={props?.videodata?.thumbnail}
+          alt="Poster"
+          className="poster-image"
+        />
+      </div>
       <div className="player-wrapper" id="player-wrapper" ref={playerRef}></div>
       {/* <div className="player-title">{menu?.selectedLiveData?.name}</div> */}
       {popupType && (

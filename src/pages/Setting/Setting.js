@@ -1,7 +1,6 @@
 import React, { useEffect, useState, useRef, Fragment } from "react";
 import { bindActionCreators, compose } from "redux";
 import { connect } from "react-redux";
-import { withRouter } from "react-router-dom";
 import {
   setMenuMode,
   showMenu,
@@ -184,26 +183,6 @@ const Setting = (props) => {
   );
 };
 
-const mapStateToProps = (state) => ({
-  auth: state.auth,
-  account: state.account,
-});
 
-const mapDispatchToProps = (dispatch) => {
-  return bindActionCreators(
-    {
-      setMenuMode,
-      setAuthInfo,
-      setLoginStatus,
-      showMenu,
-      setMenuData,
-      setSelectedMenu,
-      setAccountInfo,
-    },
-    dispatch
-  );
-};
 
-export default withRouter(
-  compose(connect(mapStateToProps, mapDispatchToProps))(Setting)
-);
+export default Setting;

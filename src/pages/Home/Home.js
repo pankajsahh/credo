@@ -59,6 +59,7 @@ const Home = () => {
       {pageData?.[currentSelectedItem]?.trailer && (
         <Player
           videoUrl={pageData?.[currentSelectedItem]?.trailer}
+          videodata={pageData?.[currentSelectedItem]}
           fromBanner={true}
         />
       )}

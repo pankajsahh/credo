@@ -6,8 +6,10 @@
     align-items: center;
 
 .CodeSubmit {
-    width: 64px;
-    height: 22px;
+    width: 200px;
+    height: 42px;
+    color: white;
+    padding: 0 30px;
     background: #eaa815;
     font-style: normal;
     line-height: 16px;
@@ -16,9 +18,9 @@
     border: none;
     border-radius: 30px;
     /* Body/Body 3/Bold */
-    color: rgb(25, 27, 28);
+    color: black;
     font-family: SF Pro Display;
-    font-size: 12px;
+    font-size: 16px;
     font-weight: 700;
     letter-spacing: 0%;
 

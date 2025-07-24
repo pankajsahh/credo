@@ -21,6 +21,8 @@ import Documentaries from "./pages/Documentaries";
 import Movies from "./pages/Movies";
 import Profile from "./pages/Profile";
 import usePageData from "./helpers/pageApi";
+import Setting from "./pages/Setting/Setting";
+import MyAccount from "./pages/MyAccount";
 
 export const noMenuRoute = [
   "/auth",
@@ -56,6 +58,8 @@ const ModuleMapper = ({ moduleName }) => {
   switch (moduleName) {
     case "Auth":
       return <Auth />;
+    case "Account":
+      return <MyAccount />;
     case "MovieDetailsPage":
       return <MovieDetailsPage />;
     case "Search":

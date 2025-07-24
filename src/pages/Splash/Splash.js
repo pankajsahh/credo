@@ -29,18 +29,7 @@ const Splash = (props) => {
         icon: "homeIcon",
         type_id: "home",
       },
-      // {
-      //   id: 2,
-      //   name: "Documentaries",
-      //   icon: "",
-      //   type_id: "documentaries",
-      // },
-      // {
-      //   id: 3,
-      //   name: "Movies",
-      //   icon: "",
-      //   type_id: "movies",
-      // },
+      
       {
         id: 4,
         name: "Account",

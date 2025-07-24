@@ -10,6 +10,7 @@ import { getlocaliseText } from "./localisation";
 const CONSTANTS = {};
 CONSTANTS.BASE_URL = "https://8pkt01mcf6.execute-api.us-east-1.amazonaws.com";
 CONSTANTS.APPNAME="CREDO";
+CONSTANTS.device="samsung";
 CONSTANTS.VERSION="1.0.0.0"
 CONSTANTS.MESSAGE = getlocaliseText("logOutPopUpMessages",{
   EXIT_MESSAGE: "Do you want to exit?",

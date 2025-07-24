@@ -40,7 +40,8 @@
     gap: 20px;
   }
   .trailerBtn {
-    width: 191px;
+    width: auto;
+    padding: 0px 30px;
     height: 56px;
     border: none;
 
@@ -61,7 +62,9 @@
     }
   }
   .watchNowBtn {
-    width: 191px;
+    // width: 191px;
+    width: auto;
+    padding: 0px 30px;
     height: 56px;
     display: flex;
     justify-content: center;

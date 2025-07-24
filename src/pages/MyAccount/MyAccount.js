@@ -1,68 +1,72 @@
-import React, { useEffect } from "react";
-import KEY from "../../utils/key";
-import { toFormatedDate } from "../../utils/util";
-
+import { getLanguage, toFormatedDate } from "../../utils/util";
+import React, { useState } from "react";
 import "./index.scss";
-import { reportEvent } from "../../helpers/gaEvents";
-
+import { useSelector } from "react-redux";
+import usePageData from "../../helpers/pageApi";
+import CONSTANTS from "../../utils/constant";
+import { getlocaliseText } from "../../utils/localisation";
+import AccountDetail from "../AccountDetail";
+import { FocusableButton } from "../../components/button";
 const MyAccount = (props) => {
-  useEffect(() => {
-    reportEvent({
-      event_name: "screen_view",
-      params: {
-        screen_name: "Account page",
-      },
-    });
-  }, []);
-  const {
-    account: { subscriptionAccount, activeUserFreePass },
-    auth,
-  } = props;
-  // const keydownHandler = (event) => {
-  //   const key = event.keyCode;
-  //   switch (key) {
-  //     case KEY.LEFT:
-  //       if (props.refAccountBtn && props.refAccountBtn.current) {
-  //         props.refAccountBtn.current.focus();
-  //       }
-  //       break;
-  //     case KEY.BACK:
-  //       props.history.push("/home-page");
-  //       break;
-  //   }
-  // };
+  const auth = useSelector((state) => state.auth);
+  const { pageData, loading, error } = usePageData(
+    `${CONSTANTS.BASE_URL}/v0/app/transactions`
+  );
+  let activeUserFreePass;
+  console.log(pageData, "pageData");
+
   return (
     <>
       <div className="my-account-page">
-        <h2 className="title">My Details</h2>
+        <h2 className="title">{getlocaliseText("profile", "profile")}</h2>
         <div className="field-wrapper">
-          <span className="field-name">Email:</span>
-          <span className="field-value">{auth.email}</span>
-        </div>
-        <div className="field-wrapper">
-          <span className="field-name">First Name:</span>
-          <span className="field-value">{auth.firstName}</span>
+          <span className="field-name">{getlocaliseText("name", "name")}:</span>
+          <span className="field-value">{auth?.name}</span>
         </div>
         <div className="field-wrapper">
-          <span className="field-name">Second Name:</span>
-          <span className="field-value">{auth.lastName}</span>
+          <span className="field-name">
+            {getlocaliseText("email", "email")}:
+          </span>
+          <span className="field-value">{auth?.email}</span>
         </div>
-        {subscriptionAccount ? <h2 className="title">Subscription</h2> : null}
-        <div className="description">
-          {
-            subscriptionAccount?.currentSubscriptionPlan?.howToManage
-              ?.description
-          }
-        </div>
+        <AccountDetail />
+        <FocusableButton
+          isFocused={true}
+          className="CodeSubmit"
+          onClick={() => {
+            window.location.reload();
+          }}
+        >
+          {getlocaliseText("transactionHistory", "transactionHistory")}
+        </FocusableButton>
+        {
+          <h2 className="title">
+            {getlocaliseText("transactionHistory", "transactionHistory")}
+          </h2>
+        }
+        <div style={{ marginTop: "20px",maxHeight:"250px",overflow:"hidden" }}>
+          {pageData &&
+            pageData?.map((item, index) => (
+              <div
+                key={index}
+                style={{
+                  marginBottom: "24px",
+                  borderBottom: "1px solid #333",
+                  paddingBottom: "12px",
 
-        {/* <div
-        className="subscription-btn"
-        tabIndex={0}
-        ref={props.buttonRef}
-        onKeyDown={keydownHandler}
-      >
-        Change plan
-      </div> */}
+                  color: "#fff",
+                  fontSize: "14px",
+                }}
+              >
+                <div style={{ fontWeight: "bold", fontSize: "16px" }}>
+                  {item.content.title[getLanguage()]}
+                </div>
+                <div style={{ color: "#ccc", marginTop: "4px" }}>
+                  Rented on {item.purchaseDate} for {item.amount}
+                </div>
+              </div>
+            ))}
+        </div>
       </div>
       {activeUserFreePass ? (
         <div className="free-pass">
