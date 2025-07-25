@@ -3,7 +3,10 @@
   flex-wrap: wrap;
   justify-content: center;
   .NormalKeys{
-    width: 360px;
+    // width: 360px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     .keybordBtn {
       width: 56px;
       height: 64px;
@@ -25,7 +28,6 @@
 
   .commonKeys {
     display: flex;
-
     flex-wrap: wrap;
     justify-content: center;
     .keybordBtn {
@@ -54,7 +56,7 @@
         height: 64px;
         border-radius: 2px;
       }
-      &.SWITCH {
+      &.SUBMIT {
         width: 354px;
         height: 64px;
         border-radius: 2px;

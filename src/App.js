@@ -23,6 +23,7 @@ import Profile from "./pages/Profile";
 import usePageData from "./helpers/pageApi";
 import Setting from "./pages/Setting/Setting";
 import MyAccount from "./pages/MyAccount";
+import SearchResult from "./pages/searchResult";
 
 export const noMenuRoute = [
   "/auth",
@@ -80,6 +81,8 @@ const ModuleMapper = ({ moduleName }) => {
         return <Login />;
     case "Profile":
           return <Profile />;
+    case "searchResult":
+          return <SearchResult />;
     default:
       return null;
   }
@@ -110,9 +113,9 @@ export default () => {
               key="search"
             />
              <Route
-              path="/videoDetails"
-              element={<ModuleMapperWithBack moduleName="MovieDetailsPage" />}
-              key="movie"
+              path="/searchResult"
+              element={<ModuleMapperWithBack moduleName="searchResult" />}
+              key="searchResult"
             />
             <Route
               path="/player"

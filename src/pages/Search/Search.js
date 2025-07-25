@@ -14,16 +14,19 @@ import { showMenu } from "../../modules/menu/menu.action";
 import { getlocaliseText } from "../../utils/localisation";
 import ResultsList from "./CatItemList/ResultsList";
 import { getLanguage } from "../../utils/util";
+import { useNavigate } from "react-router-dom";
 let searchTimeout = null;
 let url = "";
 const Search = (props) => {
   const { token } = useSelector((state) => state.auth);
+  let navigate = useNavigate();
   let [searchTitle, setSearchTitle] = useState("");
   let [searchTag, setSearchTag] = useState("");
   let [searchDescription, setSearchDescription] = useState("");
   let [selectedEdit, setSelectedEdit] = useState("searchTitle");
   let [searchResults, setSearchResults] = useState([]);
   let [loader, setLoader] = useState(false);
+  let [Error, setError] = useState(false);
   const dispatch = useDispatch();
   const handleKeyPressForDescription = (key) => {
     let finalKey = key;
@@ -49,6 +52,16 @@ const Search = (props) => {
     }
     searchTimeout = setTimeout(async () => {
       const movieResults = await FindMovieResults(sTag, sDesc, sTitle);
+      if (movieResults.length <= 0) {
+        setError(true);
+        return;
+      }
+      navigate("/searchResult", {
+        state: {
+          Results: movieResults,
+        },
+      });
+
       setSearchResults(movieResults);
       setLoader(false);
     }, 1000);
@@ -64,9 +77,6 @@ const Search = (props) => {
     }
     setSearchTitle((title) => {
       let text = title + finalKey;
-      if (text.length >= 3) {
-        featchCurrChange(searchTag, searchDescription, text);
-      }
       return text;
     });
   };
@@ -77,6 +87,9 @@ const Search = (props) => {
       handleKeyPressForTitle(key);
     }
     console.log(key, "keypressed");
+  };
+  const searchPress = () => {
+    featchCurrChange(searchTag, searchDescription, searchTitle);
   };
 
   const FindMovieResults = async (sTag, sDesc, sTitle) => {
@@ -147,9 +160,11 @@ const Search = (props) => {
             isFocused={true}
             focusablekey="KEYBOARD"
             onKeyPress={onKeyBoardKeyPress}
+            searchPress={searchPress}
           />
         </div>
-        <div className="SerchContainer">
+
+        {/* <div className="SerchContainer">
           <div className="Results">
             {searchResults.length > 0 && (
               <ResultsList
@@ -159,8 +174,11 @@ const Search = (props) => {
             )}
             {loader ? <Loader /> : null}
           </div>
-        </div>
+        </div> */}
       </div>
+    {Error&&  <div className="SearchErr">
+        {getlocaliseText("searchResultNotFound", "No search results found!!")}
+      </div>}
     </div>
   );
 };

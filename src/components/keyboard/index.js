@@ -84,21 +84,16 @@ const Arbkeys = [
   "0",
 ];
 let keyBoardType = "Eng";
-const Keyboard = ({ onKeyPress, isFocused, focusablekey }) => {
+const Keyboard = ({ onKeyPress, isFocused, focusablekey,searchPress }) => {
   const { ref, focusKey,focusSelf } = useFocusable({
     focusKey: focusablekey,
   });
-  let commonKeys = ["SPACE", "BACKSPACE"];
+  let commonKeys = ["SPACE", "BACKSPACE","SUBMIT"];
   const [keys, setKeys] = useState(Engkeys);
   const handleKeyPress = (key) => {
-    if (key === "SWITCH") {
-      if (keyBoardType == "Eng") {
-        setKeys(Arbkeys);
-        keyBoardType = "Arb";
-      } else {
-        setKeys(Engkeys);
-        keyBoardType = "Eng";
-      }
+    if (key === "SUBMIT") {
+      // navigate to searchpage
+      if(searchPress) searchPress()
     } else {
       onKeyPress(key);
     }
@@ -135,11 +130,12 @@ const Keyboard = ({ onKeyPress, isFocused, focusablekey }) => {
               case "SPACE":
                 displayKey = "␣"; // Space icon
                 break;
-              case "SWITCH":
-                displayKey =
-                  keyBoardType == "Eng"
-                    ? "Switch to English"
-                    : "Switch to Arabic";
+              case "SUBMIT":
+                displayKey = (
+                  <>
+                  Search <span role="img" aria-label="search">🔍</span>
+                  </>
+                );
                 break;
               default:
                 displayKey = key;
